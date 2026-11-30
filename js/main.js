@@ -184,17 +184,14 @@ $(function () {
     ].map(([file, name]) => ({ src: `./project_01/img/${file}.jpg`, alt: `소하 상품 목업: ${name}` }));
 
     const galleries = {
-        'soha-visual': {
-            title: '소하 · 브랜드 비주얼',
+        'soha': {
+            title: '소하 · 디자인 작업물',
             groups: [
                 { name: '브랜드·상품 배너', items: [{ src: './img/design/soha-banner.jpg', alt: '소하 브랜드 소개 배너와 상품 배너' }] },
                 { name: '메인 비주얼', items: [1, 2, 3, 4, 5, 6].map((n) => ({ src: `./project_01/img/02_main_visual0${n}.jpg`, alt: `소하 메인 비주얼 ${n}` })) },
-                { name: '상품 목업', grid: true, items: mockups }
+                { name: '상품 목업', grid: true, items: mockups },
+                { name: '디지털 속지', items: [{ src: './img/product.jpg', alt: '일주일 플래너, 습관 트래커, 위클리 속지' }] }
             ]
-        },
-        'soha-product': {
-            title: '소하 · 상품 디자인',
-            groups: [{ name: '디지털 속지', items: [{ src: './img/product.jpg', alt: '일주일 플래너, 습관 트래커, 위클리 속지' }] }]
         },
         'simda': {
             title: '심다 · 저축 습관 앱 UI',
@@ -248,7 +245,9 @@ $(function () {
     }
 
     $('.design-open, .design-thumb').on('click', function () {
-        openGallery($(this).data('gallery'), $(this).closest('.design-card').find('.design-open'));
+        // 닫은 뒤 포커스를 돌려줄 버튼 (디자인 카드 사진을 눌렀으면 그 카드의 버튼)
+        const $card = $(this).closest('.design-card');
+        openGallery($(this).data('gallery'), $card.length ? $card.find('.design-open') : $(this));
     });
 
     $modal.find('.design-modal-close').on('click', closeGallery);

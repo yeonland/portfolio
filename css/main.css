@@ -246,33 +246,6 @@ header.header-visible {transform: translate(0, -50%); opacity: 1;}
     margin-bottom: 42px;
 }
 
-/* 키워드 카드 */
-.keyword-box {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.keyword-item {
-    background-color: #1A1A1A;   /* 달처럼 안을 채워 별이 비치지 않게 */
-    border: 1px solid #F4E53B;
-    border-radius: 15px;
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-.keyword-item strong {
-    display: block;
-    font-size: 20px;
-    color: #F4E53B;
-}
-
-.keyword-item p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #EFEFEF;
-}
-
 /* 오른쪽 */
 .profile-intro {
     margin-bottom: 24px;
@@ -802,19 +775,6 @@ section {
 
     .about-right h2 br {
         display: none;
-    }
-
-    .keyword-item {
-        padding: 18px;
-        border-radius: 12px;
-    }
-
-    .keyword-item strong {
-        font-size: 18px;
-    }
-
-    .keyword-item p {
-        font-size: 15px;
     }
 
     /**************** Skills ****************/
@@ -1459,6 +1419,81 @@ body.modal-open {overflow: hidden;}
 .project .btn:hover {background-color: #F4E53B; color: #1A1A1A;}
 
 .project .plan-link {justify-content: flex-start; color: #C9A27E;}
+
+/* 대표 프로젝트: 역할 줄, 뱃지, 한 일 목록 */
+.project-sub {
+    margin: -8px auto 48px;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 16px;
+    color: #aaa;
+    word-break: keep-all;
+}
+
+.project .project-role {margin-top: 10px; font-size: 15px; color: #F4E53B;}
+.project .project-skill {margin-top: 4px;}
+
+.badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border: 1px solid #C9A27E;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #C9A27E;
+    vertical-align: middle;
+}
+
+.project .features li {position: relative; padding-left: 14px;}
+.project .features li + li {margin-top: 4px;}
+.project .features li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.7em;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background-color: #F4E53B;
+}
+
+/* AI 도구로 만든 프로젝트: 작은 카드 */
+.mini-list {
+    width: min(calc(100% - 64px), var(--content-width));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 24px;
+}
+
+.mini img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.mini .card-title {padding: 0; font-size: 20px; text-align: left; color: #EFEFEF;}
+.mini .card-desc {margin-top: 4px; text-align: left; word-break: keep-all;}
+.mini .project-skill {margin: 6px 0 0; text-align: left; color: #C9A27E;}
+.mini .btn-group {justify-content: flex-start; gap: 8px; margin-top: 12px;}
+.mini .btn {padding: 8px 14px; font-size: 14px; border: 1px solid #F4E53B; color: #F4E53B;}
+.mini .btn:hover {background-color: #F4E53B; color: #1A1A1A;}
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+    .mini-list {width: min(100%, 840px); grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+
+@media screen and (max-width: 600px) {
+    .mini-list {width: 100%; grid-template-columns: 1fr; gap: 40px;}
+    .project-sub {margin-bottom: 32px; font-size: 15px;}
+}
+
+/* 디자인 카드가 2장이라 PC 4칸 중 가운데 2칸에 */
+@media screen and (min-width: 1025px) {
+    .design-card:first-child {grid-column-start: 2;}
+}
+
 .project .plan-link:hover {color: #F4E53B;}
 
 /* 내리면 나타나는 효과: JS가 켜졌을 때만 숨겨 두고, 화면에 들어오면 .is-in */
