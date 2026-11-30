@@ -1431,6 +1431,7 @@ body.modal-open {overflow: hidden;}
 }
 
 .project .project-role {margin-top: 10px; font-size: 15px; color: #F4E53B;}
+.project .project-ai {margin-top: 2px; font-size: 13px; color: #aaa; word-break: keep-all;}
 .project .project-skill {margin-top: 4px;}
 
 .badge {
