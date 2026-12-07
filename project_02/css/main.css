@@ -300,6 +300,29 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 /* 모바일: 화면 가장자리에 붙지 않게 좌우 여백 */
 @media all and (max-width: 600px) {
     .progress, .metapo, .notice_news_mobile {padding-left: 16px; padding-right: 16px;}
+
+    /* 섹션 제목 위 여백 줄이기 (50px → 30px) */
+    .sub_title {padding-top: 30px;}
+
+    /* 관련사이트: 3칸 → 2칸, 글자 잘림 방지 */
+    .link_site_mobile {margin: 10px 0; padding: 0 16px;}
+    .link_site_mobile .link_site {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%; height: auto; float: none;
+        border-top: 1px solid #475775; border-left: 1px solid #475775;
+    }
+    .link_site_mobile .link_site div {
+        display: flex; align-items: center; justify-content: center;
+        width: auto; height: auto; min-height: 52px; float: none;
+        border: 0; border-right: 1px solid #475775; border-bottom: 1px solid #475775;
+        word-break: keep-all;
+    }
+    .link_site_mobile .link_site div a {display: block; width: 100%; padding: 8px 4px;}
+    .link_site_mobile .site_more {
+        width: 100%; height: auto; float: none; padding: 0;
+    }
+    .link_site_mobile .site_more a {display: block; padding: 14px 0;}
+    .link_site_mobile .site_more br {display: none;}
 }
 
 /******************* Tablet+PC *******************/
