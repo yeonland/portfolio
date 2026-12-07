@@ -178,6 +178,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 .open .open_box {
     display: flex;
     flex-direction: column;
+    gap: 10px;
     width: 100%;
 }
 .open .open_box .open_img_sheet {
@@ -234,7 +235,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     border-bottom: 1px solid #999;
 }
 .notice_news_mobile .notice_news_tab .tab {
-    padding: 10px; width: 15%; text-align: center;
+    padding: 10px; width: auto; white-space: nowrap; text-align: center;
 }
 .notice_news_mobile .notice_news_sheet .tab_sheet .notice_news_txt {
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -291,6 +292,11 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 .navi span {padding: 5px;}
 .navi span a {color: #767676;}
 
+
+/* 모바일: 화면 가장자리에 붙지 않게 좌우 여백 */
+@media all and (max-width: 600px) {
+    .progress, .metapo, .notice_news_mobile {padding-left: 16px; padding-right: 16px;}
+}
 
 /******************* Tablet+PC *******************/
 @media all and (min-width: 601px) {

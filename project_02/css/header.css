@@ -113,6 +113,10 @@ a {text-decoration: none; color: black;}
 
 
 /******************* Tablet *******************/
+/* 모바일·태블릿: 로고 margin이 바깥으로 겹쳐 메뉴 위가 5px 뜨던 문제 */
+@media all and (max-width: 1024px) {
+    .header {display: flow-root;}
+}
 @media all and (min-width: 601px) and (max-width: 1024px) {
     .header .logo {width: 25%;}
 
