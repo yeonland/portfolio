@@ -1,9 +1,9 @@
 @use 'variables' as *;
 
-.btn_top {width: 60px; height: 60px; padding: 0;
-    border: 2px solid $brown; box-sizing: border-box; border-radius: 30px;
+.btn_top {width: 40px; height: 40px; padding: 0;
+    border: 2px solid $brown; box-sizing: border-box; border-radius: 20px;
     position: fixed; bottom: 50px; right: 60px;
-    line-height: 58px; text-align: center; font-size: 36px;
+    line-height: 36px; text-align: center; font-size: 22px;
     color: $brown; background-color: $cream; cursor: pointer;
     font-family: "Gowun Dodum", sans-serif; font-weight: bold;
 }
@@ -56,14 +56,15 @@
 #chat_chk ~ .chat .close {display: none;}
 #chat_chk:checked ~ .chat .open {display: none;}
 #chat_chk:checked ~ .chat .close {display: block;}
-.chat label {position: fixed; bottom: 120px; right: 50px;}
+.chat label {position: fixed; bottom: 100px; right: 55px;}
 .chat label:hover {cursor: pointer;}
 .chat label span {display: block;
-    width: 90px; height: 90px; border-radius: 45px;
-    border: 2px solid $brown; box-sizing: border-box;
-    font-size: 50px; text-align: center; line-height: 80px;
+    width: 50px; height: 50px; border-radius: 25px;
+    border: 2px solid $brown; box-sizing: border-box; overflow: hidden;
+    font-size: 26px; text-align: center; line-height: 46px;
     color: $brown; background-color: $cream;
 }
+.chat label span img {display: block; width: 100%;}
 .chat .chat_box {
     // 채팅 버튼 왼쪽 옆에 바닥을 맞추고, 낮은 화면에서는 위로 넘쳐 헤더를 덮지 않게 높이 제한
     width: 405px; height: 440px; max-height: calc(100vh - 130px);
