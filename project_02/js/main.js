@@ -1,8 +1,11 @@
 $(function() {
     $('.slide:gt(0)').hide()
     setInterval(function(){
-        $('.slide:first').fadeOut(2000).next().fadeIn(2000)
-        $('.slide:first').appendTo('.slide-wrap')
+        // 사진이 겹쳐 바뀌는 동안 이전 사진 글자는 먼저 숨겨 글자끼리 겹치지 않게
+        const $cur = $('.slide:first')
+        $cur.find('span').fadeOut(300)
+        $cur.fadeOut(2000, function() { $(this).find('span').show() }).next().fadeIn(2000)
+        $cur.appendTo('.slide-wrap')
     }, 4000)
 
     // mouseEvent_img_change_event_progress
