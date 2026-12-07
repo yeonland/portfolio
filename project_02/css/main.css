@@ -34,18 +34,20 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     
 }
 /******************* main_visual *******************/
+/* 모바일: 화면 높이(100vh) 대신 비율로 높이 고정 (1:1) */
 .slides {
-        width: 100%; height: 100vh;
-        max-width: 1900px; margin: 0 auto;
-    }
-    .slide-wrap {width: 100%; position: relative;}
-    .slide {position: absolute; top: 0; left: 0; width: 100%;}
-    .slide span {
-        position: absolute; bottom: 0; right: 0;
-        font-size: 2rem; background: rgba(0, 0, 0, 0.6); color: #fff;
-        padding: 10px 25px;
-    }
-    .slide img {width: 100%; height: 100vh; object-fit: cover; }
+    width: 100%; aspect-ratio: 1 / 1;
+    max-width: 1900px; margin: 0 auto; overflow: hidden;
+}
+.slide-wrap {width: 100%; height: 100%; position: relative;}
+.slide {position: absolute; top: 0; left: 0; width: 100%; height: 100%;}
+.slide a {display: block; height: 100%;}
+.slide span {
+    position: absolute; bottom: 0; right: 0; max-width: 100%;
+    font-size: 1rem; background: rgba(0, 0, 0, 0.6); color: #fff;
+    padding: 8px 16px;
+}
+.slide img {display: block; width: 100%; height: 100%; object-fit: cover;}
 
 /******************* progress *******************/
 .progress {
@@ -178,6 +180,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 .open .open_box {
     display: flex;
     flex-direction: column;
+    gap: 10px;
     width: 100%;
 }
 .open .open_box .open_img_sheet {
@@ -234,7 +237,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     border-bottom: 1px solid #999;
 }
 .notice_news_mobile .notice_news_tab .tab {
-    padding: 10px; width: 15%; text-align: center;
+    padding: 10px; width: auto; white-space: nowrap; text-align: center;
 }
 .notice_news_mobile .notice_news_sheet .tab_sheet .notice_news_txt {
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -260,6 +263,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
 /* ruins gallery */
 .ruins {display: flex; flex-wrap: wrap;margin: 0 0 20px; padding: 0 16px;}
+.ruins .open_header {flex: 0 0 100%; width: 100%;}   /* 제목·더보기 한 줄 차지 (현장공개와 같은 배치) */
 .ruins .ruins_box {width: calc(50% - 10px); margin: 5px; cursor: pointer;}
 .ruins .ruins_box .ruins_img img {width: 100%;}
 .ruins .ruins_box .ruins_txt {
@@ -288,9 +292,38 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 .link_site_mobile .site_more a {color: white;}
 
 /* navigation */
+.navi {padding: 10px 11px;}
 .navi span {padding: 5px;}
 .navi span a {color: #767676;}
 
+
+/* 모바일: 화면 가장자리에 붙지 않게 좌우 여백 */
+@media all and (max-width: 600px) {
+    .progress, .metapo, .notice_news_mobile {padding-left: 16px; padding-right: 16px;}
+
+    /* 섹션 제목 위 여백 줄이기 (50px → 30px) */
+    .sub_title {padding-top: 30px;}
+
+    /* 관련사이트: 3칸 → 2칸, 글자 잘림 방지 */
+    .link_site_mobile {margin: 10px 0; padding: 0 16px;}
+    .link_site_mobile .link_site {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%; height: auto; float: none;
+        border-top: 1px solid #475775; border-left: 1px solid #475775;
+    }
+    .link_site_mobile .link_site div {
+        display: flex; align-items: center; justify-content: center;
+        width: auto; height: auto; min-height: 52px; float: none;
+        border: 0; border-right: 1px solid #475775; border-bottom: 1px solid #475775;
+        word-break: keep-all;
+    }
+    .link_site_mobile .link_site div a {display: block; width: 100%; padding: 8px 4px;}
+    .link_site_mobile .site_more {
+        width: 100%; height: auto; float: none; padding: 0;
+    }
+    .link_site_mobile .site_more a {display: block; padding: 14px 0;}
+    .link_site_mobile .site_more br {display: none;}
+}
 
 /******************* Tablet+PC *******************/
 @media all and (min-width: 601px) {
@@ -377,6 +410,8 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     .sub_tit {display: block;}
 
     .slide span {font-size: 1.2rem;}
+    /* 태블릿: 사진 원본 비율(1900×1040) 그대로 */
+    .slides {aspect-ratio: 1900 / 1040;}
 }
 
 
@@ -521,7 +556,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
     /* mainVisual */
     .slides {
-        width: 100%; height: 100vh;
+        width: 100%; height: 100vh; aspect-ratio: auto;
         max-width: 1900px; margin: 0 auto;
     }
     .slide-wrap {width: 100%; position: relative;}

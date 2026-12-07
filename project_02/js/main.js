@@ -1,26 +1,33 @@
 $(function() {
     $('.slide:gt(0)').hide()
     setInterval(function(){
-        $('.slide:first').fadeOut(2000).next().fadeIn(2000)
-        $('.slide:first').appendTo('.slide-wrap')
+        // 사진이 겹쳐 바뀌는 동안 이전 사진 글자는 먼저 숨겨 글자끼리 겹치지 않게
+        const $cur = $('.slide:first')
+        $cur.find('span').fadeOut(300)
+        $cur.fadeOut(2000, function() { $(this).find('span').show() }).next().fadeIn(2000)
+        $cur.appendTo('.slide-wrap')
     }, 4000)
 
     // mouseEvent_img_change_event_progress
-    const imgChange = $('.progress .progress_box')
-    imgChange.hover (function() {
-            $(this).find('img').attr('src', $(this).find('img').attr('src').replace('_off', '_on'))
+    // 마우스(hover 가능한 기기)에서만 _on 이미지로 교체
+    // 휴대폰에서 터치 후 _on 상태로 남아 아이콘이 사라지던 문제 방지
+    const $iconBoxes = $('.progress .progress_box, .banner_metapo .metapo .metapo_box')
+    function iconOff() {
+        $iconBoxes.find('img').each(function() {
+            $(this).attr('src', $(this).attr('src').replace('_on', '_off'))
+        })
+    }
+    if (window.matchMedia('(hover: hover)').matches) {
+        $iconBoxes.hover(function() {
+            const $img = $(this).find('img')
+            $img.attr('src', $img.attr('src').replace('_off', '_on'))
         }, function() {
-            $(this).find('img').attr('src', $(this).find('img').attr('src').replace('_on', '_off'))
-        }
-    )      
-    
-    // mouse_img_change_event_metapo
-    const imgSwitch = $('.banner_metapo .metapo .metapo_box')
-    imgSwitch.hover (function() {
-        $(this).find('img').attr('src', $(this).find('img').attr('src').replace('_off', '_on'))
-    }, function() {
-        $(this).find('img').attr('src', $(this).find('img').attr('src').replace('_on', '_off'))
-    })      
+            const $img = $(this).find('img')
+            $img.attr('src', $img.attr('src').replace('_on', '_off'))
+        })
+    }
+    // 새 창/뒤로가기로 돌아왔을 때(bfcache) 아이콘 원래대로
+    $(window).on('pageshow', iconOff)
     
     $(window).scroll(function() {
         if ($(this).scrollTop() >=200) {

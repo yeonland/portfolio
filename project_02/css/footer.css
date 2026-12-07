@@ -4,7 +4,7 @@ a {text-decoration: none; color: black;}
 
 .footer_outer {
     width: 100%; background-color: #475775;
-    font-size: 12px; padding: 15px 0;
+    font-size: 12px; padding: 15px 16px; box-sizing: border-box;
 }
 .footer {
     width: 100%; max-width: 1070px; margin: 0 auto;
@@ -14,7 +14,7 @@ a {text-decoration: none; color: black;}
     color: white; text-wrap: balance;
 }
 .footer .logo {
-    width: 15%; margin-bottom: 30px;
+    width: 30%; max-width: 160px; margin-bottom: 20px;
 }
 .footer .logo img {width: 100%;}
 .footer .facebook {position: absolute; top: 20px; right: 20px; font-size: 20px;}
