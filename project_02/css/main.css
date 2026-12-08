@@ -239,13 +239,16 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 .notice_news_mobile .notice_news_tab .tab {
     padding: 10px; width: auto; white-space: nowrap; text-align: center;
 }
+/* 제목은 남는 칸을 채우고 날짜는 오른쪽 끝(탭 아래 선 끝)에 맞춤 */
+.notice_news_mobile .notice_news_sheet .tab_sheet ul li a {
+    display: flex; align-items: baseline; gap: 16px;
+}
 .notice_news_mobile .notice_news_sheet .tab_sheet .notice_news_txt {
+    flex: 1; min-width: 0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    width: 80%;
 }
 .notice_news_mobile .notice_news_sheet .tab_sheet .notice_news_date {
-    width: 17%;
-    float: right; margin-top: -20px;
+    flex-shrink: 0;
     text-align: right;
     color: #767676;
 }
@@ -531,6 +534,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
 
     .notice_news_mobile .notice_news_sheet .tab_sheet ul li {font-size: 1.25rem;}
+    .notice_news_mobile {padding-left: 16px; padding-right: 16px;}   /* 태블릿도 가장자리에 붙지 않게 */
     .ruins_txt {font-size: 1.25rem;}
     .link_site_mobile {width: 100%; display: flex;}
     .link_site_mobile div {width: 12.5%; height: 40px; flex-wrap: nowrap;}
