@@ -149,22 +149,7 @@ $(function () {
     }
     if (!reduceMotion) setTimeout(shootStar, 1500);
 
-    // 내리면 나타나는 효과: 화면에 들어온 요소에 .is-in을 한 번만 붙임
-    $('.about-left, .about-right, .skills-title, .skill-category, .design-subtitle, .design-grid, .contact-inner').addClass('reveal');
-    const $reveals = $('.reveal');
-
-    if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-in');
-                revealObserver.unobserve(entry.target);
-            });
-        }, { threshold: 0.15 });
-        $reveals.each(function () { revealObserver.observe(this); });
-    } else {
-        $reveals.addClass('is-in');
-    }
+    // 내리면 나타나는 효과는 js/reveal.js (jQuery 없이 동작)
 
     // 3. 디자인 작업물 크게 보기
     // 소하 상품 목업 (project_01/img 파일명 = 상품명)
