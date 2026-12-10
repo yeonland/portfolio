@@ -73,8 +73,8 @@ $(function () {
         }
 
         // 각 섹션별 색상 변경
-        // [섹션, 메뉴 순서] — 프로젝트 섹션 두 개는 같은 '프로젝트' 메뉴를 켬
-        [['#page02', 0], ['#page03', 1], ['#page04', 2], ['#page04-2', 2], ['#design', 3], ['#page05', 4]].forEach(([id, index]) => {
+        // [섹션, 메뉴 순서]
+        [['#page02', 0], ['#page03', 1], ['#page04', 2], ['#design', 3], ['#page05', 4]].forEach(([id, index]) => {
             const $section = $(id);
             if ($section.length === 0) return;
             const top = $section.offset().top - 100;

@@ -1,0 +1,288 @@
+/****************** 프로젝트: 작은 카드 모음 + 자세히 보기 창 ******************/
+/* 카드는 썸네일 · 제목 · 한 줄 설명 · 기술만, 자세한 설명과 링크는 창에서 보여줌 */
+
+.projects-subtitle {
+    margin-bottom: 28px;
+    text-align: center;
+    font-size: 16px;
+    color: #aaa;
+    word-break: keep-all;
+}
+
+.project-grid {
+    width: min(calc(100% - 64px), var(--content-width));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: #222;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+    border-color: #F4E53B;
+    transform: translateY(-6px);
+}
+
+.project-card-thumb {
+    position: relative;
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    background-color: #2a2a2a;
+}
+
+.project-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-card-thumb img {transform: scale(1.05);}
+
+.project-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #F4E53B;
+    color: #1A1A1A;
+    font-size: 13px;
+}
+
+.project-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px 18px;
+}
+
+.project-card .project-num {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: #F4E53B;
+    letter-spacing: 2px;
+}
+
+.project-card-title {
+    font-size: 20px;
+    color: #EFEFEF;
+}
+
+/* 제목 버튼이 카드 전체를 덮어서 어디를 눌러도 열림 */
+.project-open {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.project-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.project-open:focus-visible {outline: none;}
+
+.project-card:has(.project-open:focus-visible) {
+    outline: 3px solid #F4E53B;
+    outline-offset: 3px;
+}
+
+.project-card-desc {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #bbb;
+    word-break: keep-all;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 14px;
+}
+
+.project-tags li {
+    padding: 3px 8px;
+    border: 1px solid #4a3d32;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #C9A27E;
+}
+
+.project-more {
+    margin-top: auto;
+    font-size: 14px;
+    color: #F4E53B;
+}
+
+.project-more i {
+    margin-left: 4px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-more i {transform: translateX(4px);}
+
+/* 자세한 내용: 창 스크립트가 준비되면 카드에서는 숨기고 창으로 옮겨 보여줌
+   (스크립트가 없으면 카드 안에 그대로 보여서 링크를 쓸 수 있음) */
+.project-detail {
+    position: relative;
+    z-index: 2;
+    margin-top: 14px;
+}
+
+.project-modal-ready .project-card .project-detail {display: none;}
+
+html:not(.project-modal-ready) .project-more {display: none;}
+
+.project-detail-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #EFEFEF;
+    word-break: keep-all;
+}
+
+.project-detail .btn-group {
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.project-detail .btn {
+    background-color: #1A1A1A;
+    border: 1px solid #F4E53B;
+    color: #F4E53B;
+}
+
+.project-detail .btn:hover {background-color: #F4E53B; color: #1A1A1A;}
+
+.project-detail .plan-link {justify-content: flex-start; color: #C9A27E;}
+.project-detail .plan-link:hover {color: #F4E53B;}
+
+/* 카드가 차례로 나타남 */
+.js .project-card.reveal:nth-child(3n + 2) {transition-delay: 0.1s;}
+.js .project-card.reveal:nth-child(3n + 3) {transition-delay: 0.2s;}
+
+/* 자세히 보기 창 (디자인 작업물 창과 같은 틀) */
+.project-modal .design-modal-inner {width: min(100%, 760px);}
+
+.project-modal-body .project-modal-thumb {
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #2a2a2a;
+}
+
+.project-modal-body .project-modal-thumb img {
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 0;
+}
+
+.project-modal-body .project-card-desc {
+    margin-top: 16px;
+    font-size: 16px;
+}
+
+.project-modal-body .project-tags {margin-bottom: 16px;}
+
+.project-modal-body .project-detail {margin-top: 0;}
+
+.project-modal-body .project-detail-text {font-size: 16px;}
+
+/* 태블릿: 2칸 */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+    .project-grid {
+        width: min(100%, 840px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 모바일: 썸네일 왼쪽 · 글 오른쪽의 낮은 카드 */
+@media screen and (max-width: 600px) {
+    .projects-subtitle {font-size: 14px;}
+
+    .project-grid {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .project-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {transform: none;}
+
+    .project-card-thumb {
+        flex: 0 0 38%;
+        aspect-ratio: auto;
+        min-height: 120px;
+    }
+
+    .project-badge {
+        top: 6px;
+        left: 6px;
+        padding: 2px 8px;
+        font-size: 12px;
+    }
+
+    .project-card-body {padding: 12px 14px;}
+
+    .project-card .project-num {font-size: 12px; margin-bottom: 2px;}
+
+    .project-card-title {font-size: 17px;}
+
+    .project-card-desc {
+        margin-top: 4px;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* 기술 태그는 창에서 보여주고 카드에서는 생략 */
+    .project-modal-ready .project-card .project-tags {display: none;}
+
+    .project-more {margin-top: 8px; font-size: 13px;}
+
+    .js .project-card.reveal:nth-child(n) {transition-delay: 0s;}
+
+    .project-modal-body .project-card-desc,
+    .project-modal-body .project-detail-text {font-size: 15px;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card-thumb img,
+    .project-more i {transition: none;}
+
+    .project-card:hover,
+    .project-card:focus-within {transform: none;}
+}
+
+/* 창 스크립트가 없을 때는 카드 전체 클릭 영역을 끔 (링크를 바로 누를 수 있게) */
+html:not(.project-modal-ready) .project-open::after {display: none;}
+html:not(.project-modal-ready) .project-open {cursor: default;}
