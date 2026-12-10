@@ -1,7 +1,8 @@
-// 프로젝트 카드를 누르면 자세히 보기 창을 염 (jQuery 없이 동작)
+// 다른 프로젝트(작은 카드)를 누르면 자세히 보기 창을 염 (jQuery 없이 동작)
+// 대표 프로젝트는 설명과 버튼이 카드에 바로 보여서 창을 쓰지 않음
 (function () {
     const modal = document.getElementById('projectModal');
-    const cards = document.querySelectorAll('.project-card');
+    const cards = document.querySelectorAll('.project-card:not(.is-featured)');
     if (!modal || !cards.length) return;
 
     const title = modal.querySelector('#projectModalTitle');

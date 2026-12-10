@@ -1,12 +1,20 @@
 /****************** 프로젝트: 작은 카드 모음 + 자세히 보기 창 ******************/
 /* 카드는 썸네일 · 제목 · 한 줄 설명 · 기술만, 자세한 설명과 링크는 창에서 보여줌 */
 
-.projects-subtitle {
-    margin-bottom: 28px;
-    text-align: center;
-    font-size: 16px;
-    color: #aaa;
-    word-break: keep-all;
+/* 대표 프로젝트 · 다른 프로젝트 소제목 */
+.project-group-title {
+    width: min(calc(100% - 64px), var(--content-width));
+    margin: 12px auto 16px;
+    font-size: 18px;
+    color: #EFEFEF;
+}
+
+.project-group-title + .project-grid + .project-group-title {margin-top: 56px;}
+
+.project-group-title span {
+    margin-left: 8px;
+    font-size: 14px;
+    color: #999;
 }
 
 .project-grid {
@@ -152,9 +160,31 @@
     margin-top: 14px;
 }
 
-.project-modal-ready .project-card .project-detail {display: none;}
+.project-modal-ready .project-card:not(.is-featured) .project-detail {display: none;}
 
 html:not(.project-modal-ready) .project-more {display: none;}
+
+/* 대표 프로젝트: 설명과 버튼을 카드에 바로 보여주고 버튼은 카드 맨 아래에 맞춤 */
+.project-card.is-featured .project-card-body {padding: 20px 22px 22px;}
+.project-card.is-featured .project-card-title {font-size: 22px;}
+.project-card.is-featured .project-detail {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-top: 0;
+}
+.project-card.is-featured .project-detail .btn-group {margin-top: auto; padding-top: 16px;}
+.project-card.is-featured:hover,
+.project-card.is-featured:focus-within {transform: none;}
+
+/* 다른 프로젝트: 4칸 작은 카드 */
+.project-grid.is-compact {grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;}
+.project-grid.is-compact .project-card-body {padding: 12px 14px 14px;}
+.project-grid.is-compact .project-card-title {font-size: 17px;}
+.project-grid.is-compact .project-card-desc {font-size: 13px; line-height: 1.5;}
+.project-grid.is-compact .project-tags {display: none;}
+.project-grid.is-compact .project-more {margin-top: auto; padding-top: 10px; font-size: 13px;}
+html:not(.project-modal-ready) .project-grid.is-compact .project-tags {display: flex;}
 
 .project-detail-text {
     font-size: 14px;
@@ -181,8 +211,9 @@ html:not(.project-modal-ready) .project-more {display: none;}
 .project-detail .plan-link:hover {color: #F4E53B;}
 
 /* 카드가 차례로 나타남 */
-.js .project-card.reveal:nth-child(3n + 2) {transition-delay: 0.1s;}
-.js .project-card.reveal:nth-child(3n + 3) {transition-delay: 0.2s;}
+.js .project-card.reveal:nth-child(2) {transition-delay: 0.1s;}
+.js .project-card.reveal:nth-child(3) {transition-delay: 0.2s;}
+.js .project-card.reveal:nth-child(4) {transition-delay: 0.3s;}
 
 /* 자세히 보기 창 (디자인 작업물 창과 같은 틀) */
 .project-modal .design-modal-inner {width: min(100%, 760px);}
@@ -218,19 +249,33 @@ html:not(.project-modal-ready) .project-more {display: none;}
         width: min(100%, 840px);
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .project-group-title {width: min(100%, 840px);}
+
+    /* 대표 3개: 첫 카드는 가로로 넓게 */
+    .project-grid.is-featured .project-card:first-child {grid-column: 1 / -1;}
+    .project-grid.is-featured .project-card:first-child .project-card-thumb {aspect-ratio: 2 / 1;}
+
+    .project-grid.is-compact {grid-template-columns: repeat(2, minmax(0, 1fr));}
 }
 
 /* 모바일: 썸네일 왼쪽 · 글 오른쪽의 낮은 카드 */
 @media screen and (max-width: 600px) {
-    .projects-subtitle {font-size: 14px;}
-
     .project-grid {
         width: 100%;
         grid-template-columns: 1fr;
         gap: 12px;
     }
 
-    .project-card {
+    .project-group-title {width: 100%; font-size: 17px;}
+    .project-group-title span {display: block; margin: 4px 0 0;}
+    .project-group-title + .project-grid + .project-group-title {margin-top: 40px;}
+
+    .project-grid.is-featured {gap: 20px;}
+
+    .project-grid.is-compact {grid-template-columns: 1fr; gap: 12px;}
+
+    .project-grid.is-compact .project-card {
         flex-direction: row;
         align-items: stretch;
     }
@@ -238,7 +283,7 @@ html:not(.project-modal-ready) .project-more {display: none;}
     .project-card:hover,
     .project-card:focus-within {transform: none;}
 
-    .project-card-thumb {
+    .project-grid.is-compact .project-card-thumb {
         flex: 0 0 38%;
         aspect-ratio: auto;
         min-height: 120px;
@@ -251,20 +296,10 @@ html:not(.project-modal-ready) .project-more {display: none;}
         font-size: 12px;
     }
 
-    .project-card-body {padding: 12px 14px;}
+    .project-card.is-featured .project-card-body {padding: 16px 16px 18px;}
+    .project-card.is-featured .project-card-title {font-size: 20px;}
 
-    .project-card .project-num {font-size: 12px; margin-bottom: 2px;}
-
-    .project-card-title {font-size: 17px;}
-
-    .project-card-desc {
-        margin-top: 4px;
-        font-size: 13px;
-        line-height: 1.5;
-    }
-
-    /* 기술 태그는 창에서 보여주고 카드에서는 생략 */
-    .project-modal-ready .project-card .project-tags {display: none;}
+    .project-grid.is-compact .project-num {font-size: 12px; margin-bottom: 2px;}
 
     .project-more {margin-top: 8px; font-size: 13px;}
 
