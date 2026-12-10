@@ -27,6 +27,11 @@
             if (el) body.appendChild(el.cloneNode(true));
         });
 
+        // GA: 어떤 프로젝트 창을 열었는지 기록
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'project_open', { project_name: card.querySelector('.project-open').textContent });
+        }
+
         lastTrigger = card.querySelector('.project-open');
         modal.hidden = false;
         document.body.classList.add('modal-open');
