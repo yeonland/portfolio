@@ -396,8 +396,7 @@ header.header-visible {transform: translate(0, -50%); opacity: 1;}
 }
 
 /****************** project gallery page **********************/
-#page04,
-#page04-2 {padding-top: 80px; box-sizing: border-box;}
+#page04 {padding-top: 80px; box-sizing: border-box;}
 .project-title {
     text-align: center; color: #F4E53B;
     padding-bottom: 20px;
@@ -866,8 +865,7 @@ section {
     }
 
     /**************** Project ****************/
-    #page04,
-    #page04-2 {
+    #page04 {
         min-height: auto;
         padding: 88px 16px 64px;
         display: block;
@@ -1060,8 +1058,7 @@ section {
     }
 
 
-    #page04,
-    #page04-2 {padding: 96px 40px 72px;}
+    #page04 {padding: 96px 40px 72px;}
 
     .contact-inner {
         width: min(100% - 80px, 760px);
@@ -1108,8 +1105,7 @@ section {
         gap: var(--gutter);
     }
 
-    #page04,
-    #page04-2 {
+    #page04 {
         min-height: 100svh;
         padding: 60px 32px 40px;
 
@@ -1348,118 +1344,12 @@ body.modal-open {overflow: hidden;}
     /* 1080 그리드: 양끝에 거터 반 칸(5px)을 두어 칼럼 80 + 거터 10 = 90px 간격에 맞춤 */
     .about-inner,
     .skills-grid,
-    .project-list,
+    .project-grid,
     .design-grid,
     .contact-inner {padding-inline: calc(var(--gutter) / 2);}
 }
 
-/****************** 프로젝트: 내리면 하나씩 나타나는 큰 행 ******************/
-/* PC: 12칼럼 중 이미지 6칸 · 글 6칸, 줄마다 좌우를 바꿈 */
-.project-list {
-    width: min(calc(100% - 64px), var(--content-width));
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 120px;
-}
-
-.project {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    align-items: center;
-}
-
-.project-thumb {
-    grid-column: 1 / span 6;
-    aspect-ratio: 5 / 3;
-    overflow: hidden;
-    border-radius: 10px;
-}
-
-.project-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.project:hover .project-thumb img {transform: scale(1.04);}
-
-.project {--project-gap: 40px;}   /* 이미지와 글 사이 좌우 간격 */
-
-/* 이미지 오른쪽 글: 이미지에 붙임 / 이미지 왼쪽 글: 위 사진의 왼쪽 끝 선에 맞춤 */
-.project-body {
-    grid-column: 7 / span 6;
-    justify-self: start;
-    width: fit-content;
-    max-width: 100%;
-    padding-left: calc(var(--project-gap) - var(--gutter));
-    text-align: left;
-}
-
-.project:nth-child(even) .project-thumb {grid-column: 7 / span 6; grid-row: 1;}
-.project:nth-child(even) .project-body {
-    grid-column: 1 / span 6;
-    grid-row: 1;
-    justify-self: start;
-    padding-left: 0;
-    padding-right: calc(var(--project-gap) - var(--gutter));
-}
-
-.project-num {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 16px;
-    color: #F4E53B;
-    letter-spacing: 2px;
-}
-
-.project .card-title {
-    padding: 0;
-    font-size: 28px;
-    text-align: left;
-    color: #EFEFEF;
-}
-
-.project .card-desc {
-    margin-top: 4px;
-    font-size: 16px;
-    text-align: left;
-    color: #aaa;
-}
-
-.project .project-skill {
-    margin: 10px 0 12px;
-    font-size: 15px;
-    text-align: left;
-    color: #C9A27E;
-}
-
-.project .features li {
-    padding: 0;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #EFEFEF;
-    word-break: keep-all;
-}
-
-.project .btn-group {
-    justify-content: flex-start;
-    gap: 8px;
-    margin-top: 18px;
-}
-
-.project .btn {
-    background-color: #1A1A1A;
-    border: 1px solid #F4E53B;
-    color: #F4E53B;
-}
-
-.project .btn:hover {background-color: #F4E53B; color: #1A1A1A;}
-
-.project .plan-link {justify-content: flex-start; color: #C9A27E;}
-.project .plan-link:hover {color: #F4E53B;}
+/* 프로젝트 카드 모음은 css/projects.css */
 
 /* 내리면 나타나는 효과: JS가 켜졌을 때만 숨겨 두고, 화면에 들어오면 .is-in */
 .js .reveal {
@@ -1468,46 +1358,10 @@ body.modal-open {overflow: hidden;}
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.js .project .project-thumb.reveal {transform: translateX(-60px);}
-.js .project:nth-child(even) .project-thumb.reveal {transform: translateX(60px);}
-.js .project .project-body.reveal {transition-delay: 0.15s;}
-
-/* 위의 시작 위치보다 우선해야 이미지가 제자리로 돌아옴 */
-.js .project .project-thumb.reveal.is-in,
-.js .project:nth-child(even) .project-thumb.reveal.is-in {transform: none;}
-
 .js .reveal.is-in {opacity: 1; transform: none;}
 
 @media (prefers-reduced-motion: reduce) {
-    .js .reveal,
-    .js .project .project-thumb.reveal,
-    .js .project:nth-child(even) .project-thumb.reveal {opacity: 1; transform: none; transition: none;}
-}
-
-/* 태블릿: 이미지 7칸 · 글 5칸은 좁으니 6 · 6 */
-@media screen and (min-width: 601px) and (max-width: 1024px) {
-    .project-list {width: min(100%, 840px); gap: 96px;}
-
-    .project {--project-gap: 24px;}
-
-    .project .card-title {font-size: 24px;}
-}
-
-/* 모바일: 이미지 위 · 글 아래 */
-@media screen and (max-width: 600px) {
-    .project-list {width: 100%; gap: 64px;}
-
-    .project {display: block;}
-
-    .project-body,
-    .project:nth-child(even) .project-body {width: auto; margin-top: 20px; padding: 0;}
-
-    .project .card-title {font-size: 22px;}
-
-    .project .btn-group {display: grid;}
-
-    .js .project .project-thumb.reveal,
-    .js .project:nth-child(even) .project-thumb.reveal {transform: translateY(40px);}
+    .js .reveal {opacity: 1; transform: none; transition: none;}
 }
 
 /* 기술 역량 3칸은 차례로 나타남 */

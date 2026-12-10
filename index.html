@@ -15,11 +15,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
     <link rel="stylesheet" href="./css/main.css">
     <link rel="stylesheet" href="./css/skills-accordion.css">
+    <link rel="stylesheet" href="./css/projects.css">
 
     <!-- jQuery & Plugins -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-scrollTo/2.1.3/jquery.scrollTo.min.js"></script>
     <script>document.documentElement.classList.add("js");</script>
+    <script src="./js/reveal.js" defer></script>
+    <script src="./js/project-modal.js" defer></script>
     <script src="./js/main.js" defer></script>
     <script src="./js/skills-accordion.js" defer></script>
 </head>
@@ -255,236 +258,156 @@
             </div>            <!-- skills grid -->
         </section>    <!-- skill page -->
 
-        <section id="page04">
-            <h2 class="project-title reveal">완료한 프로젝트</h2>
-
-            <div class="project-list">
-                <!-- 프로젝트 카드 1 -->
-                <article class="project">
-                    <div class="project-thumb reveal">
-                        <img src="img/project02.jpg" alt="한화문물연구원 리뉴얼 프로젝트 썸네일">
+        <section id="page04" class="projects-section">
+            <h2 class="project-title reveal">프로젝트</h2>
+            <h3 class="project-group-title">대표 프로젝트</h3>
+            <div class="project-grid is-featured">
+                <article class="project-card is-featured reveal" aria-labelledby="project-01-title">
+                    <div class="project-card-thumb">
+                        <img src="img/project02.jpg" alt="한화문물연구원 리뉴얼 프로젝트 썸네일" loading="lazy">
                     </div>
-
-                    <div class="project-body reveal">
+                    <div class="project-card-body">
                         <span class="project-num" aria-hidden="true">01</span>
-                        <h3 class="card-title">한화문물연구원(개인)</h3>
-
-                        <p class="card-desc">
-                            문화재 연구기관 리뉴얼 반응형 웹사이트
-                        </p>
-
-                        <p class="project-skill">
-                            Figma · HTML · CSS · JavaScript · jQuery
-                        </p>
-
-                        <ul class="features">
-                            <li>
-                                문화재 실무 이해를 바탕으로 <br>
-                                기관 콘텐츠 구조를 정리하고, <br>
-                                반응형 메인과 인사말 서브페이지를 구현했습니다.
-                            </li>
-                        </ul>
-
-                        <div class="btn-group">
-                            <a href="https://github.com/yeonland/portfolio/blob/main/project_02/README.md" target="_blank" rel="noopener noreferrer" class="btn">자세히 보기</a>
-                            <a href="./project_02/index.html" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                        <h4 class="project-card-title" id="project-01-title">한화문물연구원</h4>
+                        <p class="project-card-desc">문화재 연구기관 리뉴얼 반응형 웹사이트</p>
+                        <ul class="project-tags" aria-label="사용 기술"><li>Figma</li> <li>HTML</li> <li>CSS</li> <li>JavaScript</li> <li>jQuery</li></ul>
+                        <div class="project-detail">
+                            <p class="project-detail-text">문화재 실무 이해를 바탕으로 기관 콘텐츠 구조를 정리하고, 반응형 메인과 인사말 서브페이지를 구현했습니다.</p>
+                            <div class="btn-group">
+                                <a href="https://github.com/yeonland/portfolio/blob/main/project_02/README.md" target="_blank" rel="noopener noreferrer" class="btn">자세히 보기</a>
+                                <a href="./project_02/index.html" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                            </div>
                         </div>
                     </div>
                 </article>
-                <!-- 프로젝트 카드 1 -->
-
-                <!-- 프로젝트 카드 2 -->
-                <article class="project">
-                    <div class="project-thumb reveal">
-                        <img src="img/project03.jpg" alt="전시갈래 전시 탐색 서비스 썸네일">
+                <article class="project-card is-featured reveal" aria-labelledby="project-02-title">
+                    <div class="project-card-thumb">
+                        <img src="img/project05.jpg" alt="땅파기전 문화유산 지도 서비스 썸네일" loading="lazy">
                     </div>
-
-                    <div class="project-body reveal">
+                    <div class="project-card-body">
                         <span class="project-num" aria-hidden="true">02</span>
-                        <h3 class="card-title">전시갈래(개인)</h3>
-                        <p class="card-desc">
-                            공공문화정보 기반 전시 탐색 서비스
-                        </p>
-                        <p class="project-skill">
-                            React · Vite · Vercel Functions · AI 코딩 도구
-                        </p>
-                        <ul class="features">
-                            <li>
-                                기능과 화면을 정의해 <br>
-                                ChatGPT·Claude Code로 구현하고, <br>
-                                공공문화정보 API로 <br>
-                                전시 검색·관람 상태 구분·카드형 목록을 만들었습니다.
-                            </li>
-                        </ul>
-
-                        <div class="btn-group">
-                            <a href="https://github.com/yeonland/jeonsi-gallae" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
-                            <a href="https://jeonsi-gallae.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
-                        </div> 
+                        <h4 class="project-card-title" id="project-02-title">땅파기전</h4>
+                        <p class="project-card-desc">공사 전 문화유산 사전 확인 지도 서비스</p>
+                        <ul class="project-tags" aria-label="사용 기술"><li>React</li> <li>Leaflet</li> <li>Vercel Functions</li> <li>AI 코딩 도구</li></ul>
+                        <div class="project-detail">
+                            <p class="project-detail-text">문화재 조사 현장에서 겪은 불편을 바탕으로, 지도에서 필지를 누르면 필요한 절차를 쉬운 말로 안내하도록 구현했습니다.</p>
+                            <div class="btn-group">
+                                <a href="https://github.com/yeonland/before-digging" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
+                                <a href="https://before-digging.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                            </div>
+                        </div>
                     </div>
-                </article>                <!-- 프로젝트 카드 2 -->
-
-                <!-- 프로젝트 카드 3 -->
-                <article class="project">
-                    <div class="project-thumb reveal">
-                        <img src="img/project04.jpg" alt="근무 인수인계 웹앱 화면 썸네일">
+                </article>
+                <article class="project-card is-featured reveal" aria-labelledby="project-03-title">
+                    <div class="project-card-thumb">
+                        <img src="img/project04.jpg" alt="근무 인수인계 웹앱 화면 썸네일" loading="lazy">
                     </div>
-
-                    <div class="project-body reveal">
+                    <div class="project-card-body">
                         <span class="project-num" aria-hidden="true">03</span>
-                        <h3 class="card-title">근무 인수인계 웹앱(개인)</h3>
-                        <p class="card-desc">
-                            편의점 교대 보고를 자동으로 만드는 모바일 웹
-                        </p>
-                        <p class="project-skill">
-                            HTML · CSS · JavaScript · Claude Code
-                        </p>
-                        <ul class="features">
-                            <li>
-                                실제 근무 흐름을 바탕으로 필요한 기능을 정의하고 <br>
-                                Claude Code로 구현해, <br>
-                                지금도 근무하며 쓰고 고치고 있습니다.
-                            </li>
-                        </ul>
-
-                        <div class="btn-group">
-                            <a href="https://github.com/yeonland/handover" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
-                            <a href="https://yeonland.github.io/handover/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                        <h4 class="project-card-title" id="project-03-title">근무 인수인계 웹앱</h4>
+                        <p class="project-card-desc">편의점 교대 보고를 자동으로 만드는 모바일 웹</p>
+                        <ul class="project-tags" aria-label="사용 기술"><li>HTML</li> <li>CSS</li> <li>JavaScript</li> <li>Claude Code</li></ul>
+                        <div class="project-detail">
+                            <p class="project-detail-text">실제 근무 흐름을 바탕으로 필요한 기능을 정의하고 Claude Code로 구현해, 지금도 근무하며 쓰고 고치고 있습니다.</p>
+                            <div class="btn-group">
+                                <a href="https://github.com/yeonland/handover" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
+                                <a href="https://yeonland.github.io/handover/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                            </div>
                         </div>
                     </div>
-                </article>                <!-- 프로젝트 카드 3 -->
+                </article>
+            </div>
 
-                <!-- 프로젝트 카드 4 -->
-                <article class="project">
-                    <div class="project-thumb reveal">
-                        <img src="img/project05.jpg" alt="땅파기전 문화유산 지도 서비스 썸네일">
+            <h3 class="project-group-title">다른 프로젝트 <span>카드를 누르면 자세히 볼 수 있어요</span></h3>
+            <div class="project-grid is-compact">
+                <article class="project-card reveal" aria-labelledby="project-04-title">
+                    <div class="project-card-thumb">
+                        <img src="img/project03.jpg" alt="전시갈래 전시 탐색 서비스 썸네일" loading="lazy">
                     </div>
-
-                    <div class="project-body reveal">
+                    <div class="project-card-body">
                         <span class="project-num" aria-hidden="true">04</span>
-                        <h3 class="card-title">땅파기전(개인)</h3>
-                        <p class="card-desc">
-                            공사 전 문화유산 사전 확인 지도 서비스
-                        </p>
-                        <p class="project-skill">
-                            React · Leaflet · Vercel Functions · AI 코딩 도구
-                        </p>
-                        <ul class="features">
-                            <li>
-                                문화재 조사 현장에서 겪은 불편을 바탕으로, <br>
-                                지도에서 필지를 누르면 <br>
-                                필요한 절차를 쉬운 말로 안내하도록 구현했습니다.
-                            </li>
-                        </ul>
-
-                        <div class="btn-group">
-                            <a href="https://github.com/yeonland/before-digging" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
-                            <a href="https://before-digging.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                        <h4 class="project-card-title" id="project-04-title">
+                            <button type="button" class="project-open" aria-haspopup="dialog">전시갈래</button>
+                        </h4>
+                        <p class="project-card-desc">공공문화정보 기반 전시 탐색 서비스</p>
+                        <ul class="project-tags" aria-label="사용 기술"><li>React</li> <li>Vite</li> <li>Vercel Functions</li> <li>AI 코딩 도구</li></ul>
+                        <span class="project-more" aria-hidden="true">더 알아보기 <i class="fa-solid fa-arrow-right"></i></span>
+                        <div class="project-detail">
+                            <p class="project-detail-text">기능과 화면을 정의해 ChatGPT·Claude Code로 구현하고, 공공문화정보 API로 전시 검색·관람 상태 구분·카드형 목록을 만들었습니다.</p>
+                            <div class="btn-group">
+                                <a href="https://github.com/yeonland/jeonsi-gallae" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
+                                <a href="https://jeonsi-gallae.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                            </div>
                         </div>
                     </div>
-                </article>                <!-- 프로젝트 카드 4 -->
-
-                <!-- 프로젝트 카드 5 -->
-                <article class="project">
-                    <div class="project-thumb reveal">
-                        <img src="img/project06.jpg" alt="첫직관 직관 가이드 웹앱 홈 화면 썸네일">
+                </article>
+                <article class="project-card reveal" aria-labelledby="project-05-title">
+                    <div class="project-card-thumb">
+                        <img src="img/project06.jpg" alt="첫직관 직관 가이드 웹앱 홈 화면 썸네일" loading="lazy">
                     </div>
-
-                    <div class="project-body reveal">
+                    <div class="project-card-body">
                         <span class="project-num" aria-hidden="true">05</span>
-                        <h3 class="card-title">첫직관(개인)</h3>
-                        <p class="card-desc">
-                            경기장에 처음 가는 사람을 위한 직관 가이드 웹앱
-                        </p>
-                        <p class="project-skill">
-                            Figma · HTML · CSS · JavaScript · AI 코딩 도구
-                        </p>
-                        <ul class="features">
-                            <li>
-                                종이 티켓 스크랩북 콘셉트로 디자인 기준을 정하고, <br>
-                                응원팀을 고르면 <br>
-                                구단 색이 화면 전체에 적용되도록 구현했습니다.
-                            </li>
-                        </ul>
-
-                        <div class="btn-group">
-                            <a href="https://github.com/yeonland/first-gikgwan" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
-                            <a href="https://yeonland.github.io/first-gikgwan/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                        <h4 class="project-card-title" id="project-05-title">
+                            <button type="button" class="project-open" aria-haspopup="dialog">첫직관</button>
+                        </h4>
+                        <p class="project-card-desc">경기장에 처음 가는 사람을 위한 직관 가이드 웹앱</p>
+                        <ul class="project-tags" aria-label="사용 기술"><li>Figma</li> <li>HTML</li> <li>CSS</li> <li>JavaScript</li> <li>AI 코딩 도구</li></ul>
+                        <span class="project-more" aria-hidden="true">더 알아보기 <i class="fa-solid fa-arrow-right"></i></span>
+                        <div class="project-detail">
+                            <p class="project-detail-text">종이 티켓 스크랩북 콘셉트로 디자인 기준을 정하고, 응원팀을 고르면 구단 색이 화면 전체에 적용되도록 구현했습니다.</p>
+                            <div class="btn-group">
+                                <a href="https://github.com/yeonland/first-gikgwan" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
+                                <a href="https://yeonland.github.io/first-gikgwan/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                            </div>
                         </div>
                     </div>
-                </article>                <!-- 프로젝트 카드 5 -->
-
-                <!-- 프로젝트 카드 6 -->
-                <article class="project">
-                    <div class="project-thumb reveal">
-                        <img src="img/project07.jpg" alt="핀잇 디자인 탐색 예약 문의 앱 홈 화면 썸네일">
+                </article>
+                <article class="project-card reveal" aria-labelledby="project-06-title">
+                    <div class="project-card-thumb">
+                        <img src="img/project07.jpg" alt="핀잇 디자인 탐색 예약 문의 앱 홈 화면 썸네일" loading="lazy">
                     </div>
-
-                    <div class="project-body reveal">
+                    <div class="project-card-body">
                         <span class="project-num" aria-hidden="true">06</span>
-                        <h3 class="card-title">핀잇 PinIt(개인)</h3>
-                        <p class="card-desc">
-                            디자인 탐색부터 예약 문의까지 이어지는 모바일 앱
-                        </p>
-                        <p class="project-skill">
-                            Flutter · Dart · Vercel · AI 코딩 도구
-                        </p>
-                        <ul class="features">
-                            <li>
-                                인스타·카톡·네이버로 흩어진 예약 과정을 줄이려고, <br>
-                                피드에서 고른 디자인이 예약 양식에 자동으로 들어가고 <br>
-                                문의 메시지를 만들어 복사하도록 구현했습니다.
-                            </li>
-                        </ul>
-
-                        <div class="btn-group">
-                            <a href="https://github.com/yeonland/pinit-app" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
-                            <a href="https://pinit-beta.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                        <h4 class="project-card-title" id="project-06-title">
+                            <button type="button" class="project-open" aria-haspopup="dialog">핀잇 PinIt</button>
+                        </h4>
+                        <p class="project-card-desc">디자인 탐색부터 예약 문의까지 이어지는 모바일 앱</p>
+                        <ul class="project-tags" aria-label="사용 기술"><li>Flutter</li> <li>Dart</li> <li>Vercel</li> <li>AI 코딩 도구</li></ul>
+                        <span class="project-more" aria-hidden="true">더 알아보기 <i class="fa-solid fa-arrow-right"></i></span>
+                        <div class="project-detail">
+                            <p class="project-detail-text">인스타·카톡·네이버로 흩어진 예약 과정을 줄이려고, 피드에서 고른 디자인이 예약 양식에 자동으로 들어가고 문의 메시지를 만들어 복사하도록 구현했습니다.</p>
+                            <div class="btn-group">
+                                <a href="https://github.com/yeonland/pinit-app" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
+                                <a href="https://pinit-beta.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                            </div>
                         </div>
                     </div>
-                </article>                <!-- 프로젝트 카드 6 -->
-            </div>            <!-- project-list -->
-        </section>        <!-- page04 완료한 프로젝트 -->
-
-        <section id="page04-2">
-            <h2 class="project-title reveal">진행 중인 프로젝트</h2>
-
-            <div class="project-list">
-                <!-- 프로젝트 카드 7 -->
-                <article class="project">
-                    <div class="project-thumb reveal">
-                        <img src="img/project01.jpg" alt="소하 쇼핑몰 프로젝트 썸네일">
-                    </div>            <!-- thumbnail -->
-
-                    <div class="project-body reveal">
+                </article>
+                <article class="project-card reveal" aria-labelledby="project-07-title">
+                    <div class="project-card-thumb">
+                        <img src="img/project01.jpg" alt="소하 쇼핑몰 프로젝트 썸네일" loading="lazy">
+                        <span class="project-badge is-ongoing">진행 중</span>
+                    </div>
+                    <div class="project-card-body">
                         <span class="project-num" aria-hidden="true">07</span>
-                        <h3 class="card-title">소하(리뉴얼중)</h3>
-                        <p class="card-desc">
-                            디지털 문구를 처음 접하는 사용자를 위한 쇼핑몰
-                        </p>
-
-                        <p class="project-skill">
-                            Photoshop · HTML · CSS · Sass(SCSS) · JavaScript(jQuery에서 전환) · Swiper.js
-                        </p>
-
-                        <ul class="features">
-                            <li>
-                                기획 흐름 정리부터 퍼블리싱까지 전담했으며, <br>
-                                상품 탐색 흐름과 피드백을 반영해 <br>
-                                화면 완성도를 높였습니다.
-                            </li>
-                        </ul>
-
-                        <div class="btn-group">
-                        <a href="https://github.com/yeonland/portfolio/blob/main/project_01/README.md" target="_blank" rel="noopener noreferrer" class="btn">자세히 보기</a>
-                        <a href="./project_01/index.html" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                        <h4 class="project-card-title" id="project-07-title">
+                            <button type="button" class="project-open" aria-haspopup="dialog">소하</button>
+                        </h4>
+                        <p class="project-card-desc">디지털 문구를 처음 접하는 사용자를 위한 쇼핑몰</p>
+                        <ul class="project-tags" aria-label="사용 기술"><li>Photoshop</li> <li>HTML</li> <li>CSS</li> <li>Sass(SCSS)</li> <li>JavaScript(jQuery에서 전환)</li> <li>Swiper.js</li></ul>
+                        <span class="project-more" aria-hidden="true">더 알아보기 <i class="fa-solid fa-arrow-right"></i></span>
+                        <div class="project-detail">
+                            <p class="project-detail-text">기획 흐름 정리부터 퍼블리싱까지 전담했으며, 상품 탐색 흐름과 피드백을 반영해 화면 완성도를 높였습니다.</p>
+                            <div class="btn-group">
+                                <a href="https://github.com/yeonland/portfolio/blob/main/project_01/README.md" target="_blank" rel="noopener noreferrer" class="btn">자세히 보기</a>
+                                <a href="./project_01/index.html" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
+                            </div>
+                            <a href="./file/project_plan_01.pdf" class="plan-link" target="_blank" rel="noopener noreferrer">기획서 PDF 보기 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         </div>
-                        <a href="./file/project_plan_01.pdf" class="plan-link" target="_blank" rel="noopener noreferrer">기획서 PDF 보기 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                     </div>
-                </article>                <!-- 프로젝트 카드 7 -->
-            </div>            <!-- project-list -->
-
-        </section>        <!-- page04-2 진행 중인 프로젝트 -->
+                </article>
+            </div>            <!-- project-grid -->
+        </section>        <!-- page04 프로젝트 -->
 
         <section id="design" class="design-section">
             <h2 class="project-title reveal">디자인</h2>
@@ -589,6 +512,17 @@
                 <button type="button" class="design-modal-close" aria-label="닫기">&times;</button>
             </div>
             <div class="design-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- 프로젝트 자세히 보기 -->
+    <div class="design-modal project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+        <div class="design-modal-inner">
+            <div class="design-modal-head">
+                <h3 id="projectModalTitle"></h3>
+                <button type="button" class="design-modal-close" aria-label="닫기">&times;</button>
+            </div>
+            <div class="design-modal-body project-modal-body"></div>
         </div>
     </div>
 
