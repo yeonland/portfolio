@@ -141,7 +141,7 @@ header.header-visible {transform: translate(0, -50%); opacity: 1;}
 
 /* 원 안 맨 위 직무명: 작지만 또렷하게 */
 .main-tit .main-role {
-    padding: 0 0 14px;
+    padding: 0 0 20px;
     font-size: 15px;
     letter-spacing: 3px;
     color: #F4E53B;
@@ -195,13 +195,22 @@ header.header-visible {transform: translate(0, -50%); opacity: 1;}
 
 .main-tit h2 {
     font-size: 32px;
+    line-height: 1.4;
     margin: 0;
+}
+
+/* 원 안 간격: 직무명 → 문구 → 인사 → 기술을 같은 리듬으로 (빈 줄 <br><br> 대신 여백) */
+.main-tit .main-hello {
+    display: block;
+    margin-top: 20px;
+    color: inherit;
 }
 
 .main-tit p {
     position: relative;
     z-index: 2;
     font-size: 12px;
+    line-height: 1.6;
     padding-top: 20px;
 }
 
@@ -742,6 +751,12 @@ section {
 
     header.header-hidden {transform: translateY(100%); opacity: 0;}
 
+    /* 내리는 중에는 아래 바를 숨겨 본문 · 버튼을 가리지 않게, 올리면 다시 나타남 (js/main.js) */
+    header.header-visible.is-tucked {transform: translateY(100%); opacity: 0;}
+
+    /* 키보드로 이동한 칸이 아래 바에 가리지 않게 스크롤 여유 */
+    html {scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));}
+
     /* 모바일 아래쪽 바에서는 콘텐츠를 가리므로 숨김 */
     .site-notice {display: none;}
     header.header-visible {transform: translateY(0); opacity: 1;}
@@ -783,7 +798,7 @@ section {
     }
 
     .main-tit .main-role {
-        padding-bottom: 10px;
+        padding-bottom: 5px;
         font-size: 13px;
         letter-spacing: 2px;
     }
@@ -803,11 +818,13 @@ section {
 
     .main-tit h2 {
         font-size: clamp(20px, 6vw, 25px);
-        line-height: 1.5;
+        line-height: 1.45;
     }
 
+    .main-tit .main-hello {margin-top: 14px;}
+
     .main-tit p {
-        padding-top: 18px;
+        padding-top: 14px;
         font-size: 12px;
         white-space: nowrap;
     }

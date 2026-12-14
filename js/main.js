@@ -19,18 +19,33 @@ $(function () {
         }
     });
 
+    let lastScrollTop = $(window).scrollTop();
+
     function headerShowHide() {
         const scrollTop = $(window).scrollTop();
         const page02Top = $('#page02').offset().top;
+        const $header = $('header');
 
         if (scrollTop >= page02Top - 100) {
-            $('header').removeClass('header-hidden').addClass('header-visible');
+            $header.removeClass('header-hidden').addClass('header-visible');
         } else {
-            $('header').removeClass('header-visible').addClass('header-hidden');
+            $header.removeClass('header-visible').addClass('header-hidden');
         }
+
+        // 모바일 아래쪽 바: 내리는 중엔 숨기고(본문을 가리지 않게) 올리면 다시 보임
+        // 메뉴에 키보드 포커스가 있을 때는 숨기지 않음
+        const isMobile = window.matchMedia('(max-width: 600px)').matches;
+        const diff = scrollTop - lastScrollTop;
+        if (!isMobile || diff < -4 || $header.is(':focus-within')) {
+            $header.removeClass('is-tucked');
+        } else if (diff > 4) {
+            $header.addClass('is-tucked');
+        }
+        lastScrollTop = scrollTop;
     }
 
     $(window).on('scroll resize', headerShowHide);
+    $('header').on('focusin', function () { $(this).removeClass('is-tucked'); });
 
     // 첫 화면(인트로)만 원페이지 스크롤: 인트로에서 휠을 내리면 소개로, 소개 맨 위에서 올리면 인트로로 한 번에 이동
     let introMoving = false;
