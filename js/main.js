@@ -3,7 +3,8 @@ $(function () {
     const speed = 600;
 
     // GNB / 로고 클릭 시 이동
-    $('header .gnb a, .logo a').on('click', function (e) {
+    // 히어로의 '프로젝트 보기' 버튼도 같은 방식으로 부드럽게 이동
+    $('header .gnb a, .logo a, .hero-cta').on('click', function (e) {
         e.preventDefault();
 
         const target = $(this).attr('href');
