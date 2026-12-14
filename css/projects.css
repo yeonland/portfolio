@@ -193,6 +193,15 @@ html:not(.project-modal-ready) .project-grid.is-compact .project-tags {display: 
     word-break: keep-all;
 }
 
+/* 대표 프로젝트: 내가 한 일 / AI를 쓴 부분 */
+.project-role {margin: 0; font-size: 14px; line-height: 1.6; word-break: keep-all;}
+.project-role-row + .project-role-row {margin-top: 10px;}
+.project-role dt {margin-bottom: 2px; font-size: 13px; font-weight: 700; color: #F4E53B;}
+.project-role dd {margin: 0; color: #EFEFEF;}
+/* 아직 채우지 않은 자리는 화면에 보이지 않게 함 */
+.project-role .role-todo,
+.project-role-row.is-todo {display: none;}
+
 .project-detail .btn-group {
     justify-content: flex-start;
     gap: 8px;
