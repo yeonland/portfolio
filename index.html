@@ -134,15 +134,19 @@
         <section id="page01">
             <h2 class="hidden">intro</h2>
             <div class="intro">
+                <div class="hero-moon">
                 <div class="main-tit">
+                    <p class="main-role">웹 퍼블리셔</p>
                     <h2>
                         흩어진 <span>정보</span>를,<br>
-                        한눈에 들어오는 <span>화면</span>으로.<br><br>
-                        안녕하세요, 정연주입니다.
+                        한눈에 들어오는 <span>화면</span>으로.
+                        <span class="main-hello">안녕하세요, 정연주입니다.</span>
                     </h2>
                     <p class="main-skill">Figma · Photoshop · Illustrator <br> HTML · CSS · Sass · JavaScript · jQuery</p>
                 </div>
                 <div class="blur-circle"></div>
+                </div>            <!-- hero-moon -->
+                <a href="#page04" class="hero-cta">프로젝트 보기 <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
                 <div class="scroll-down"><i class="fa-solid fa-arrow-down"></i>SCROLL<i class="fa-solid fa-arrow-down"></i></div>
             </div>            <!-- intro -->
         </section>        <!-- intro page -->
@@ -302,6 +306,9 @@
         <section id="page04" class="projects-section">
             <h2 class="project-title reveal">프로젝트</h2>
             <h3 class="project-group-title">대표 프로젝트</h3>
+            <!-- 대표 프로젝트 "내가 한 일 / AI를 쓴 부분":
+                 [채울 것] 자리는 화면에서 숨겨져 있음(css/projects.css .role-todo, .is-todo).
+                 내용을 채우면 span.role-todo를 지우거나 div의 is-todo 클래스를 빼면 보임. -->
             <div class="project-grid is-featured">
                 <article class="project-card is-featured reveal" aria-labelledby="project-01-title">
                     <div class="project-card-thumb">
@@ -313,7 +320,16 @@
                         <p class="project-card-desc">문화재 연구기관 리뉴얼 반응형 웹사이트</p>
                         <ul class="project-tags" aria-label="사용 기술"><li>Figma</li> <li>HTML</li> <li>CSS</li> <li>JavaScript</li> <li>jQuery</li></ul>
                         <div class="project-detail">
-                            <p class="project-detail-text">문화재 실무 이해를 바탕으로 기관 콘텐츠 구조를 정리하고, 반응형 메인과 인사말 서브페이지를 구현했습니다.</p>
+                            <dl class="project-role">
+                                <div class="project-role-row">
+                                    <dt>내가 한 일</dt>
+                                    <dd>사이트 분석과 콘텐츠 구조 정리, Figma 시안 설계, 반응형 메인 · 인사말 서브페이지 퍼블리싱</dd>
+                                </div>
+                                <div class="project-role-row is-todo">
+                                    <dt>AI를 쓴 부분</dt>
+                                    <dd>[채울 것]</dd>
+                                </div>
+                            </dl>
                             <div class="btn-group">
                                 <a href="https://github.com/yeonland/portfolio/blob/main/project_02/README.md" target="_blank" rel="noopener noreferrer" class="btn">자세히 보기</a>
                                 <a href="./project_02/index.html" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
@@ -331,7 +347,16 @@
                         <p class="project-card-desc">공사 전 문화유산 사전 확인 지도 서비스</p>
                         <ul class="project-tags" aria-label="사용 기술"><li>React</li> <li>Leaflet</li> <li>Vercel Functions</li> <li>AI 코딩 도구</li></ul>
                         <div class="project-detail">
-                            <p class="project-detail-text">문화재 조사 현장에서 겪은 불편을 바탕으로, 지도에서 필지를 누르면 필요한 절차를 쉬운 말로 안내하도록 구현했습니다.</p>
+                            <dl class="project-role">
+                                <div class="project-role-row">
+                                    <dt>내가 한 일</dt>
+                                    <dd>조사 현장에서 겪은 불편에서 출발해, 필지를 누르면 필요한 절차를 쉬운 말로 안내하는 서비스로 기획<span class="role-todo"> · [채울 것]</span></dd>
+                                </div>
+                                <div class="project-role-row is-todo">
+                                    <dt>AI를 쓴 부분</dt>
+                                    <dd>[채울 것]</dd>
+                                </div>
+                            </dl>
                             <div class="btn-group">
                                 <a href="https://github.com/yeonland/before-digging" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
                                 <a href="https://before-digging.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
@@ -349,7 +374,16 @@
                         <p class="project-card-desc">편의점 교대 보고를 자동으로 만드는 모바일 웹</p>
                         <ul class="project-tags" aria-label="사용 기술"><li>HTML</li> <li>CSS</li> <li>JavaScript</li> <li>Claude Code</li></ul>
                         <div class="project-detail">
-                            <p class="project-detail-text">실제 근무 흐름을 바탕으로 필요한 기능을 정의하고 Claude Code로 구현해, 지금도 근무하며 쓰고 고치고 있습니다.</p>
+                            <dl class="project-role">
+                                <div class="project-role-row">
+                                    <dt>내가 한 일</dt>
+                                    <dd>실제 근무 흐름을 바탕으로 필요한 기능 정의, 지금도 근무하며 직접 쓰고 고칠 점을 찾음<span class="role-todo"> · [채울 것]</span></dd>
+                                </div>
+                                <div class="project-role-row">
+                                    <dt>AI를 쓴 부분</dt>
+                                    <dd>Claude Code로 구현<span class="role-todo"> · [채울 것]</span></dd>
+                                </div>
+                            </dl>
                             <div class="btn-group">
                                 <a href="https://github.com/yeonland/handover" target="_blank" rel="noopener noreferrer" class="btn">GitHub 보기</a>
                                 <a href="https://yeonland.github.io/handover/" class="btn" target="_blank" rel="noopener noreferrer">사이트 보기</a>
@@ -511,10 +545,19 @@
             <div class="contact-box">
                 <div class="contact-inner">
                     <div class="contact-left">
-                        <form class="contact-form" action="https://formspree.io/f/mbdnrywz" method="POST" enctype="text/plain">
-                            <input type="text" name="name" placeholder="성함(이름)">
-                            <input type="email" name="email" placeholder="이메일">
-                            <textarea name="message" placeholder="문의 내용을 작성해주세요."></textarea>
+                        <form class="contact-form" action="https://formspree.io/f/mbdnrywz" method="POST">
+                            <div class="form-field">
+                                <label for="contact-name">이름</label>
+                                <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="예) 홍길동">
+                            </div>
+                            <div class="form-field">
+                                <label for="contact-email">이메일 <span class="form-required">(필수)</span></label>
+                                <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="예) name@example.com" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="contact-message">문의 내용 <span class="form-required">(필수)</span></label>
+                                <textarea id="contact-message" name="message" placeholder="예) 채용 관련으로 연락드립니다." required></textarea>
+                            </div>
                             <button type="submit">보내기</button>
                         </form>
                         
