@@ -615,6 +615,15 @@ input, textarea, button {font-family: "YUniverse-B";}
     box-shadow: 0 0 0 2px #F4E53B;
 }
 
+/* 보내기 결과 안내: 페이지를 떠나지 않고 폼 아래에 보여줌 (js/contact-form.js) */
+.form-status {float: left; width: 100%; margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #EFEFEF; word-break: keep-all;}
+.form-status:empty {display: none;}
+.contact-form::after {content: ""; display: block; clear: both;}
+.form-status.is-success {padding: 14px 16px; border: 1px solid #F4E53B; border-radius: 10px; color: #F4E53B;}
+.form-status.is-error {padding: 14px 16px; border: 1px solid #FF8A8A; border-radius: 10px; color: #FF8A8A;}
+.form-status a {color: inherit; text-decoration: underline;}
+.contact-form button[disabled] {opacity: 0.6; cursor: wait;}
+
 .contact-left button:focus-visible {
     outline: 3px solid #F4E53B;
     outline-offset: 3px;

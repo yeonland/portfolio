@@ -1,0 +1,135 @@
+/* 대표 프로젝트 상세 페이지 (projects/*.html) */
+@font-face {font-family: "YUniverse-B"; src: url(../font/YUniverse-B.ttf);}
+
+* {box-sizing: border-box;}
+html {background-color: #1A1A1A;}
+body {
+    margin: 0;
+    font-family: "YUniverse-B", sans-serif;
+    color: #EFEFEF;
+    background-color: #1A1A1A;
+    line-height: 1.7;
+    word-break: keep-all;
+}
+img {max-width: 100%; display: block;}
+a {color: inherit;}
+a:focus-visible,
+summary:focus-visible {outline: 3px solid #F4E53B; outline-offset: 3px; border-radius: 4px;}
+
+.skip_link {
+    position: absolute; top: -100px; left: 16px; z-index: 10;
+    padding: 10px 16px; border-radius: 8px;
+    background: #F4E53B; color: #1A1A1A; text-decoration: none;
+}
+.skip_link:focus {top: 16px;}
+
+.detail-wrap {width: min(100% - 40px, 960px); margin: 0 auto; padding: 32px 0 80px;}
+
+.detail-back {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; color: #C9A27E; text-decoration: none; font-size: 15px;
+}
+.detail-back:hover {color: #F4E53B;}
+
+/* 맨 위: 이름 · 한 줄 소개 */
+.detail-head {margin: 24px 0 28px;}
+.detail-num {margin: 0; font-size: 15px; letter-spacing: 3px; color: #F4E53B;}
+.detail-head h1 {margin: 6px 0 10px; font-size: 40px; line-height: 1.3;}
+.detail-lead {margin: 0; font-size: 18px; color: #CFCFCF;}
+
+/* 첫 화면 요약: 역할 · 기여도 · 결과 */
+.detail-summary {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 28px;
+    margin: 0 0 18px; padding: 22px 24px;
+    border: 1px solid #F4E53B; border-radius: 16px;
+}
+.detail-summary dt,
+.detail-meta dt {font-size: 13px; color: #F4E53B;}
+.detail-summary dd,
+.detail-meta dd {margin: 2px 0 0; font-size: 16px;}
+.detail-summary .is-wide {grid-column: 1 / -1;}
+
+.detail-meta {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px;
+    margin: 0 0 22px; padding: 0 4px;
+}
+.detail-meta dd {font-size: 15px; color: #CFCFCF;}
+
+.detail-btns {display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 40px;}
+.detail-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 0 20px;
+    border: 1px solid #F4E53B; border-radius: 999px;
+    color: #F4E53B; text-decoration: none; font-size: 15px;
+}
+.detail-btn:hover {background-color: #F4E53B; color: #1A1A1A;}
+
+/* 본문 구역 */
+.detail-sec {margin: 0 0 44px;}
+.detail-sec h2 {
+    margin: 0 0 16px; padding-bottom: 8px;
+    font-size: 24px; color: #F4E53B; border-bottom: 1px solid #444;
+}
+.detail-sec h3 {margin: 0 0 6px; font-size: 16px; color: #F4E53B;}
+.detail-sec p {margin: 0 0 12px;}
+.detail-sec ul {margin: 0; padding-left: 20px;}
+.detail-sec li + li {margin-top: 6px;}
+.detail-sec code {font-size: 0.95em; color: #F4E53B;}
+.detail-sec li strong {margin-right: 6px; color: #F4E53B;}
+
+.detail-role {margin: 0;}
+.detail-role > div + div {margin-top: 14px;}
+.detail-role dt {font-size: 15px; color: #F4E53B;}
+.detail-role dd {margin: 2px 0 0;}
+
+.detail-cols {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;}
+.detail-box {padding: 16px 18px; border: 1px solid #444; border-radius: 12px;}
+
+.detail-colors {display: flex; gap: 10px; margin-top: 4px;}
+.detail-colors span {display: inline-flex; align-items: center; gap: 6px; font-size: 14px;}
+.detail-colors i {width: 18px; height: 18px; border-radius: 50%; border: 1px solid #666;}
+
+/* Figma 시안: 모바일 · 태블릿 · PC */
+.detail-figma {display: grid; grid-template-columns: 1fr 1.5fr 2.6fr; gap: 14px; align-items: start; margin: 0;}
+.detail-figma figure {margin: 0;}
+.detail-figma a {display: block; border-radius: 10px; overflow: hidden; background: #fff;}
+.detail-figma img {width: 100%; height: 480px; object-fit: cover; object-position: top;}
+.detail-figma figcaption {margin-top: 6px; font-size: 13px; color: #AAA; text-align: center;}
+.detail-hint {font-size: 13px; color: #AAA;}
+
+.detail-more {margin-top: 14px; border: 1px solid #444; border-radius: 12px;}
+.detail-more summary {min-height: 44px; padding: 10px 16px; cursor: pointer;}
+.detail-more .detail-figma {padding: 0 16px 16px;}
+
+/* 문제 해결 */
+.detail-fix {width: 100%; border-collapse: collapse; font-size: 15px;}
+.detail-fix th,
+.detail-fix td {padding: 12px 10px; border-top: 1px solid #444; text-align: left; vertical-align: top;}
+.detail-fix thead th {font-size: 13px; color: #F4E53B; border-top: 0;}
+.detail-fix tbody th {width: 40%; font-weight: normal;}
+
+.detail-foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    padding-top: 24px; border-top: 1px solid #444; font-size: 14px; color: #AAA;
+}
+
+@media (max-width: 600px) {
+    .detail-wrap {width: calc(100% - 32px); padding-top: 16px;}
+    .detail-head h1 {font-size: 30px;}
+    .detail-lead {font-size: 16px;}
+    .detail-summary {grid-template-columns: 1fr; padding: 18px;}
+    .detail-meta {grid-template-columns: repeat(2, minmax(0, 1fr));}
+    .detail-btn {flex: 1 1 auto;}
+    .detail-sec h2 {font-size: 21px;}
+    .detail-cols {grid-template-columns: 1fr;}
+    .detail-figma {grid-template-columns: 1fr 1fr;}
+    .detail-figma figure:last-child {grid-column: 1 / -1;}
+    .detail-figma img {height: 320px;}
+    .detail-fix tbody th,
+    .detail-fix tbody td {display: block; width: 100%; padding: 4px 0;}
+    .detail-fix tbody tr {display: block; padding: 10px 0; border-top: 1px solid #444;}
+    .detail-fix tbody th, .detail-fix tbody td {border-top: 0;}
+    .detail-fix thead {display: none;}
+    .detail-fix tbody th::before {content: "문제 "; color: #F4E53B; font-size: 13px;}
+    .detail-fix tbody td::before {content: "해결 "; color: #F4E53B; font-size: 13px;}
+}
