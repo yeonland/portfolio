@@ -29,15 +29,23 @@ $(function() {
     // 새 창/뒤로가기로 돌아왔을 때(bfcache) 아이콘 원래대로
     $(window).on('pageshow', iconOff)
     
+    // TOP 버튼은 PC(1025px~)에만 스타일이 있음.
+    // fadeIn이 넣는 인라인 display: block이 CSS의 display: none을 덮어써,
+    // 모바일·태블릿에서 스타일 없는 ↑가 본문 사이에 나타나 페이지가 밀리던 문제 → PC에서만 표시
+    const pcMq = window.matchMedia('(min-width: 1025px)')
     $(window).scroll(function() {
-        if ($(this).scrollTop() >=200) {
-            $('.header_outer').addClass('fixed')
+        const down = $(this).scrollTop() >= 200
+        $('.header_outer').toggleClass('fixed', down)
+        if (down && pcMq.matches) {
             $('.btn_top').fadeIn(500)
         } else {
-            $('.header_outer').removeClass('fixed')
             $('.btn_top').fadeOut(500)
         }
     })    // scroll_event
+    // PC에서 TOP 버튼이 보이는 상태로 화면을 줄이면 바로 숨김
+    pcMq.addEventListener('change', function(e) {
+        if (!e.matches) $('.btn_top').stop(true).hide()
+    })
     $('.btn_top').click(function(){
         $(window).scrollTo(this.hash || 0, 500)
     }) // btn_top_event
