@@ -42,6 +42,26 @@ $(function() {
         $(window).scrollTo(this.hash || 0, 500)
     }) // btn_top_event
     
+    // PC 하위 메뉴: 상단 메뉴 버튼(Enter·Space)으로 열고 닫기, Esc나 메뉴 밖으로 초점이 나가면 닫기
+    const $gnbBtn = $('.gnb_pc button')
+    const $menuBox = $('.menu_box_pc')
+    function setMenu(open) {
+        $menuBox.toggleClass('open', open)
+        $gnbBtn.attr('aria-expanded', String(open))
+    }
+    $gnbBtn.on('click', function() {
+        setMenu(!$menuBox.hasClass('open'))
+    })
+    $('.gnb_pc, .menu_box_pc').on('keydown', function(e) {
+        if (e.key === 'Escape' && $menuBox.hasClass('open')) {
+            setMenu(false)
+            $gnbBtn.first().trigger('focus')
+        }
+    })
+    $(document).on('focusin click', function(e) {
+        if ($menuBox.hasClass('open') && !$(e.target).closest('.gnb_pc, .menu_box_pc').length) setMenu(false)
+    })
+
     // 현장공개
     $('.open_img_btn').click(function() {
         // 1. 클릭한 버튼의 인덱스 가져오기

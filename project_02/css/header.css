@@ -177,6 +177,10 @@ a {text-decoration: none; color: black;}
         display: inline-block; color: #767676; width: 80px;
         text-align: center; margin: 20px 2px; padding: 10px 0;
     }
+    .gnb_pc ul li button {
+        width: 100%; padding: 0; border: 0; background: none;
+        font: inherit; color: inherit; cursor: pointer;
+    }
     .gnb_pc ul li:hover {
         cursor: pointer; color: #6987D6;
         border-bottom: 1px solid #475775;
@@ -191,7 +195,10 @@ a {text-decoration: none; color: black;}
         position: absolute; top: 80px;  
         background-color: white; border-top: 1px solid #475775;
         z-index: 10; opacity: 0;
-        transition: opacity 2s ease;
+        /* 투명하게만 숨기면 보이지 않는 패널이 클릭과 키보드 초점을 가로챔 → visibility로 함께 숨김 */
+        visibility: hidden;
+        /* 닫힐 때는 사라지는 효과가 끝난 뒤 숨김 */
+        transition: opacity 2s ease, visibility 0s linear 2s;
     }
     .menu_box_pc ul {
         float: left;
@@ -201,7 +208,14 @@ a {text-decoration: none; color: black;}
     .menu_box_pc ul li {text-align: center; height: 30px; line-height: 30px;}
     .menu_box_pc ul li a {color: #767676;}
     .header_outer .header .gnb_pc:hover .header_outer {height: 80px; background-color: white;}
-    .gnb_pc:hover ~ .menu_box_pc {display: block; opacity: 1;}
+    /* 상단 메뉴 → 하위 메뉴로 마우스를 옮기거나, 키보드 초점이 하위 메뉴 안에 있으면 열린 상태 유지 */
+    .gnb_pc:hover ~ .menu_box_pc,
+    .menu_box_pc:hover,
+    .menu_box_pc:focus-within,
+    .menu_box_pc.open {
+        display: block; opacity: 1; visibility: visible;
+        transition: opacity 2s ease, visibility 0s; /* 열릴 때는 바로 보이게 */
+    }
 
 
     /* search box */

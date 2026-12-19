@@ -423,8 +423,9 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
         display: flex; flex-wrap: wrap; justify-items: center;
         gap: 10px;
     }
+    /* 공통 규칙의 flex: 1(기준 너비 0)이 width를 덮어써 4열로 남던 문제 → 기준 너비를 2열로 지정 */
     .progress .progress_box {
-        width: 49%; padding: 10px;  
+        flex: 0 0 calc(50% - 5px); padding: 10px;
     }   
     .progress .progress_box .progress_img {
         width: 15%; float: left; margin-right: 10px;
@@ -719,13 +720,15 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
     /* notice & news */
     .notice_news_mobile {display: none;}
-    .notice_news_pc {display: block; height: 230px;}
+    /* 530px 고정 너비 + float는 .wrap(화면 폭 - 32px)이 1070px보다 좁으면 줄바꿈됨 → 유동 2열 Grid */
+    .notice_news_pc {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px; height: 230px;
+    }
     .notice_news_pc .notice_news_box {
-        width: 530px;
-        float: left;
+        min-width: 0;
         margin: 40px 0;
     }
-    .notice_news_pc .notice_news_box:first-child {margin-right: 10px;}
     .notice_news_pc .notice_news_box .notice_news_list {
         border-top: 1px solid #475775; border-bottom: 1px solid #475775;
         padding: 0 5px;
