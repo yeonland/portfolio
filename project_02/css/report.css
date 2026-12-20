@@ -79,6 +79,13 @@
 .report_paging button[aria-current="page"] {color: #fff; background-color: #475775; border-color: #475775; font-weight: 700;}
 .report_paging button:disabled {color: #aaa; cursor: default;}
 
+.report_paging ul {margin-bottom: 16px;}
+.report_source {
+    margin-bottom: 60px;
+    font-size: 13px; line-height: 1.6; color: #767676; text-align: center; word-break: keep-all;
+}
+.report_source a {color: #475775; text-decoration: underline;}
+
 /* 태블릿 이상: 표 */
 @media all and (min-width: 601px) {
     .report_paging ul {gap: 6px;}
