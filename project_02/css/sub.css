@@ -229,7 +229,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
     /* 배너는 콘텐츠 폭을 쓰고, 읽는 글은 720px까지만 */
     .txt {font-size: 17px; line-height: 1.8;}
-    .txt .title, .txt .intro, .motto, .closing, .txt .leader {max-width: 720px;}
+    /* 본문·원훈·맺음말·서명을 사진·연구방향과 같은 폭으로 맞춤 */
     .motto {display: flex; align-items: baseline; gap: 24px;}
     .motto .section_title {margin: 0;}
     .motto ol {display: flex; flex-wrap: wrap; gap: 4px 28px;}
