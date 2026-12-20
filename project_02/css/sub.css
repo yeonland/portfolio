@@ -203,7 +203,11 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     }
     .btn_top a {color: white;}
 
-    .menu_pc {display: block; flex: none; width: 170px; align-self: flex-start;}
+    /* 퀵메뉴처럼 스크롤을 따라옴: 고정 헤더(80px) 아래 20px 지점에 멈춤 */
+    .menu_pc {
+        display: block; flex: none; width: 170px; align-self: flex-start;
+        position: sticky; top: 100px;
+    }
     .content_wrap {flex: 1;}
     .menu_pc .top_menu {
         height: 60px; line-height: 60px;
