@@ -205,7 +205,7 @@
                 <dl class="guide_info">
                     <div>
                         <dt>언제 하나요</dt>
-                        <dd>일정 규모 이상의 건설공사를 하기 전에 사업시행자가 실시합니다. 사업면적 3만㎡ 이상인 건설공사가 대표적인 대상입니다.</dd>
+                        <dd>건설공사를 하기 전에 실시합니다. 2025년 2월부터 사업면적 3만㎡ 이상인 건설공사는 「국가유산영향진단법」에 따른 국가유산영향진단으로 확인하며, 그 밖의 지역은 국가나 지방자치단체가 지표조사를 실시하기도 합니다.</dd>
                     </div>
                     <div>
                         <dt>어떻게 진행되나요</dt>
@@ -226,13 +226,13 @@
             <section class="guide_section" id="observe" aria-labelledby="observe_title">
                 <div class="guide_head">
                     <img src="../img/process_icon02_off.png" alt="">
-                    <h2 id="observe_title">참관조사</h2>
+                    <h2 id="observe_title">참관조사<span class="alias">(입회조사)</span></h2>
                 </div>
-                <p class="guide_what">관련 전문가가 공사 현장에 참관해, 공사 중에 매장유산이 드러나는지 확인하는 조사입니다.</p>
+                <p class="guide_what">건설공사를 시작할 때 조사기관 전문가가 공사 현장에 참관(입회)해, 매장유산이 나오는지 눈으로 확인하는 조사입니다. 규정에서는 입회조사라고 부릅니다.</p>
                 <dl class="guide_info">
                     <div>
                         <dt>언제 하나요</dt>
-                        <dd>매장유산이 있을 가능성은 있지만 별도로 땅을 파서 조사할 정도는 아니라고 판단된 곳에서, 공사와 함께 진행합니다.</dd>
+                        <dd>임시 시설물 설치, 관로 매설, 전주 설치처럼 땅에 미치는 영향이 작은 공사에서 협의 결과에 따라 공사와 함께 진행합니다.</dd>
                     </div>
                     <div>
                         <dt>어떻게 진행되나요</dt>
@@ -255,7 +255,7 @@
                     <img src="../img/process_icon03_off.png" alt="">
                     <h2 id="trial_title">표본·시굴조사</h2>
                 </div>
-                <p class="guide_what">건설공사 면적 가운데 일부를 파 보아, 매장유산이 실제로 남아 있는지와 그 범위를 확인하는 조사입니다.</p>
+                <p class="guide_what">건설공사 면적 가운데 일부를 파 보아, 매장유산이 실제로 남아 있는지와 그 범위를 확인하는 조사입니다. 표본조사는 일부 지점을 골라, 시굴조사는 더 넓은 범위에 걸쳐 파 봅니다.</p>
                 <dl class="guide_info">
                     <div>
                         <dt>언제 하나요</dt>
@@ -301,7 +301,7 @@
                     </div>
                     <div>
                         <dt>조사 후에는</dt>
-                        <dd>조사 결과에 따라 현장 보존이나 이전 보존 등 보존 방법이 정해지며, 조사 성과는 발간보고서로 공개됩니다.</dd>
+                        <dd>유구의 시대와 종류에 따라 전체를 정밀하게 발굴하거나, 성격이 비슷한 유구가 많으면 대표성 있는 유구만 골라 발굴(선별발굴)하기도 합니다. 조사 결과에 따라 현장 보존이나 이전 보존 등 보존 방법이 정해지며, 조사 성과는 발간보고서로 공개됩니다.</dd>
                     </div>
                 </dl>
             </section>
@@ -317,7 +317,7 @@
                     <li>
                         <strong>조사경비 미리 계산</strong>
                         <a href="https://www.e-minwon.go.kr/srvy/SrvyIndex.do" target="_blank" rel="noopener noreferrer">조사경비 계산하기<span class="blind">(새 창)</span></a>
-                        <span>공사 면적과 조사 종류로 예상 경비를 확인할 수 있습니다.</span>
+                        <span>조사 비용은 정해진 매장유산 조사 용역 대가 기준에 따라 산정됩니다. 공사 면적과 조사 종류로 예상 경비를 확인할 수 있습니다.</span>
                     </li>
                     <li>
                         <strong>조사 결과 찾아보기</strong>
@@ -352,22 +352,5 @@
             </span>
         </div>        <!-- footer -->
     </footer>    <!-- footer outer -->
-    <script>
-        // 연구방향: 모바일(600px 이하)에서는 접어서 소제목만, 태블릿·PC에서는 항상 펼침
-        (function () {
-            var items = document.querySelectorAll('.research_item');
-            var wide = window.matchMedia('(min-width: 601px)');
-            function sync() {
-                items.forEach(function (d) { d.open = wide.matches; });
-            }
-            items.forEach(function (d) {
-                d.querySelector('summary').addEventListener('click', function (e) {
-                    if (wide.matches) e.preventDefault();
-                });
-            });
-            sync();
-            wide.addEventListener('change', sync);
-        })();
-    </script>
 </body>
 </html>

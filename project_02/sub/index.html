@@ -276,20 +276,20 @@
     </footer>    <!-- footer outer -->
     <script>
         // 연구방향: 모바일(600px 이하)에서는 접어서 소제목만, 태블릿·PC에서는 항상 펼침
-        (function () {
-            var items = document.querySelectorAll('.research_item');
-            var wide = window.matchMedia('(min-width: 601px)');
-            function sync() {
-                items.forEach(function (d) { d.open = wide.matches; });
-            }
-            items.forEach(function (d) {
-                d.querySelector('summary').addEventListener('click', function (e) {
-                    if (wide.matches) e.preventDefault();
+        // <details>의 open은 HTML 속성(상태)이라 CSS 미디어쿼리로는 바꿀 수 없어 matchMedia로 맞춤
+        {
+            const items = document.querySelectorAll('.research_item');
+            const wide = window.matchMedia('(min-width: 601px)');
+            const sync = () => items.forEach((d) => { d.open = wide.matches; });
+
+            items.forEach((d) => {
+                d.querySelector('summary').addEventListener('click', (e) => {
+                    if (wide.matches) e.preventDefault(); // 넓은 화면에서는 접히지 않게
                 });
             });
             sync();
             wide.addEventListener('change', sync);
-        })();
+        }
     </script>
 </body>
 </html>

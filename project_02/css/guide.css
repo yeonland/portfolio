@@ -103,3 +103,11 @@
     .guide_info > div {display: grid; grid-template-columns: 140px 1fr; gap: 16px;}
     .guide_info dt {margin: 0;}
 }
+
+/* 참관조사(입회조사)처럼 다른 이름을 작게 덧붙임 */
+.guide_head h2 .alias {
+    margin-left: 4px;
+    font-size: 0.8em;
+    font-weight: 400;
+    color: #666;
+}
