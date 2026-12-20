@@ -133,3 +133,23 @@
 @media all and (min-width: 1025px) {
     .report_items {max-width: 760px;}
 }
+
+/* 조사 비용 구성 · 조사 인력 */
+.cost_info {margin: 20px 0 16px; padding: 16px; background: #f5f7fb; border-radius: 8px;}
+.cost_info h3 {margin-bottom: 10px; font-size: 17px; color: #475775;}
+.cost_info h4 {margin: 18px 0 8px; font-size: 15px; color: #222;}
+.cost_formula {padding: 10px 12px; margin-bottom: 10px; background: #fff; border-left: 4px solid #6987D6; font-size: 15px; line-height: 1.6; word-break: keep-all;}
+.cost_formula strong {color: #4f6fc4;}
+.cost_terms > div, .staff_list li {display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid #e1e5ee; font-size: 14px; line-height: 1.6;}
+.cost_terms dt, .staff_list strong {font-weight: 700; color: #475775; word-break: keep-all;}
+.cost_terms dd, .staff_list span {color: #444; word-break: keep-all;}
+.staff_list strong {font-size: 14px;}
+.cost_info .guide_note {margin-top: 12px;}
+
+@media all and (min-width: 601px) {
+    .cost_info {padding: 20px;}
+    .cost_terms > div, .staff_list li {grid-template-columns: 8em 1fr;}
+}
+@media all and (min-width: 1025px) {
+    .cost_info {max-width: 760px;}
+}
