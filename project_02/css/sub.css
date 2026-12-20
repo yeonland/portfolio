@@ -22,13 +22,17 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
 /* 모바일 하위 메뉴: 항목마다 링크, 줄바꿈 없이 넘치면 가로 스크롤 */
 .nav_mobile {margin: 0 -20px; border-bottom: 1px solid #ddd;}
+/* justify-content: center는 넘칠 때 앞 항목이 왼쪽 밖으로 잘려 스크롤로도 닿지 않음
+   → 왼쪽부터 놓고, 첫·마지막 항목의 auto 여백으로 넘치지 않을 때만 가운데 정렬 */
 .nav_mobile ul {
-    display: flex; justify-content: center; gap: 4px;
+    display: flex; justify-content: flex-start; gap: 4px;
     padding: 0 12px;
     overflow-x: auto; scrollbar-width: none;
 }
 .nav_mobile ul::-webkit-scrollbar {display: none;}
 .nav_mobile li {flex: none;}
+.nav_mobile li:first-child {margin-left: auto;}
+.nav_mobile li:last-child {margin-right: auto;}
 .nav_mobile a {
     display: block; padding: 10px 8px;
     font-size: 15px; line-height: 1.5; color: #666;
