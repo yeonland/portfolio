@@ -14,7 +14,15 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 }
 .more {text-align: right; color: #767676; cursor: pointer;}
 .pb{ padding-bottom: 30px;}
-.btn_top {display: none;}
+/* TOP 버튼: 모든 화면 공통 (PC는 아래 1025px~에서 크기·위치만 조정) */
+.btn_top {
+    display: none;
+    position: fixed; bottom: 16px; right: 16px; z-index: 10;
+    width: 44px; height: 44px;
+    line-height: 44px; text-align: center; cursor: pointer;
+    background-color: #475775; border: 1px solid white;
+}
+.btn_top a {display: block; color: white;}
 /* 현장공개, 유적 갤러리 */
 .open, .ruins {
     width: 100%; padding: 0 16px; box-sizing: border-box;}
@@ -423,8 +431,9 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
         display: flex; flex-wrap: wrap; justify-items: center;
         gap: 10px;
     }
+    /* 공통 규칙의 flex: 1(기준 너비 0)이 width를 덮어써 4열로 남던 문제 → 기준 너비를 2열로 지정 */
     .progress .progress_box {
-        width: 49%; padding: 10px;  
+        flex: 0 0 calc(50% - 5px); padding: 10px;
     }   
     .progress .progress_box .progress_img {
         width: 15%; float: left; margin-right: 10px;
@@ -546,13 +555,9 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     
     .wrap {width: 1070px; margin: 0 auto;}
     .btn_top {
-        width: 50px; height: 50px;
-        line-height: 50px; text-align: center; cursor: pointer;
-        background-color: #475775; border: 1px solid white;
-        position: fixed; bottom: 30px; right: 30px;
-        z-index: 10;
+        width: 50px; height: 50px; line-height: 50px;
+        bottom: 30px; right: 30px;
     }
-    .btn_top a {color: white;}
 
     /* mainVisual */
     .slides {
@@ -719,13 +724,15 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
     /* notice & news */
     .notice_news_mobile {display: none;}
-    .notice_news_pc {display: block; height: 230px;}
+    /* 530px 고정 너비 + float는 .wrap(화면 폭 - 32px)이 1070px보다 좁으면 줄바꿈됨 → 유동 2열 Grid */
+    .notice_news_pc {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px; height: 230px;
+    }
     .notice_news_pc .notice_news_box {
-        width: 530px;
-        float: left;
+        min-width: 0;
         margin: 40px 0;
     }
-    .notice_news_pc .notice_news_box:first-child {margin-right: 10px;}
     .notice_news_pc .notice_news_box .notice_news_list {
         border-top: 1px solid #475775; border-bottom: 1px solid #475775;
         padding: 0 5px;

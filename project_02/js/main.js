@@ -29,12 +29,13 @@ $(function() {
     // 새 창/뒤로가기로 돌아왔을 때(bfcache) 아이콘 원래대로
     $(window).on('pageshow', iconOff)
     
+    // TOP 버튼 스타일(고정 위치)은 모든 화면 공통 → fadeIn의 인라인 display: block과 충돌하지 않음
     $(window).scroll(function() {
-        if ($(this).scrollTop() >=200) {
-            $('.header_outer').addClass('fixed')
+        const down = $(this).scrollTop() >= 200
+        $('.header_outer').toggleClass('fixed', down)
+        if (down) {
             $('.btn_top').fadeIn(500)
         } else {
-            $('.header_outer').removeClass('fixed')
             $('.btn_top').fadeOut(500)
         }
     })    // scroll_event
@@ -42,6 +43,26 @@ $(function() {
         $(window).scrollTo(this.hash || 0, 500)
     }) // btn_top_event
     
+    // PC 하위 메뉴: 상단 메뉴 버튼(Enter·Space)으로 열고 닫기, Esc나 메뉴 밖으로 초점이 나가면 닫기
+    const $gnbBtn = $('.gnb_pc button')
+    const $menuBox = $('.menu_box_pc')
+    function setMenu(open) {
+        $menuBox.toggleClass('open', open)
+        $gnbBtn.attr('aria-expanded', String(open))
+    }
+    $gnbBtn.on('click', function() {
+        setMenu(!$menuBox.hasClass('open'))
+    })
+    $('.gnb_pc, .menu_box_pc').on('keydown', function(e) {
+        if (e.key === 'Escape' && $menuBox.hasClass('open')) {
+            setMenu(false)
+            $gnbBtn.first().trigger('focus')
+        }
+    })
+    $(document).on('focusin click', function(e) {
+        if ($menuBox.hasClass('open') && !$(e.target).closest('.gnb_pc, .menu_box_pc').length) setMenu(false)
+    })
+
     // 현장공개
     $('.open_img_btn').click(function() {
         // 1. 클릭한 버튼의 인덱스 가져오기
