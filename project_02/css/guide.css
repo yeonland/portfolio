@@ -99,7 +99,7 @@
 @media all and (min-width: 1025px) {
     .guide_intro {font-size: 16px;}
     .guide_section {scroll-margin-top: 100px;}
-    .guide_what, .guide_info {max-width: 760px;}
+    /* 설명·표·상자를 제목 막대·조사 흐름과 같은 폭으로 맞춤 */
     .guide_info > div {display: grid; grid-template-columns: 140px 1fr; gap: 16px;}
     .guide_info dt {margin: 0;}
 }
@@ -131,9 +131,6 @@
     .report_items {padding: 20px;}
     .report_items_list {grid-template-columns: repeat(2, minmax(0, 1fr));}
 }
-@media all and (min-width: 1025px) {
-    .report_items {max-width: 760px;}
-}
 
 /* 조사 비용 구성 · 조사 인력 */
 .cost_info {margin: 20px 0 16px; padding: 16px; background: #f5f7fb; border-radius: 8px;}
@@ -150,7 +147,4 @@
 @media all and (min-width: 601px) {
     .cost_info {padding: 20px;}
     .cost_terms > div, .staff_list li {grid-template-columns: 8em 1fr;}
-}
-@media all and (min-width: 1025px) {
-    .cost_info {max-width: 760px;}
 }
