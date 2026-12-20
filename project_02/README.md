@@ -123,7 +123,7 @@ PC에서는 상단 메뉴와 하위 메뉴를, 모바일·태블릿에서는 전
 - **메인 화면**: 메인 비주얼 페이드 슬라이드, 바로가기 · 조사 절차 아이콘 hover 이미지 전환
 - **읽기 편한 화면**: 텍스트가 많은 화면에 사진 · 여백 · 줄 간격을 더해 정리
 - **발간보고서 게시판** (`sub/report.html`, `js/report.js`)
-  - 국가유산청 누리집 보고서 목록([목록 1](https://khs.go.kr/html/HtmlPage.do?pg=/seek/svmnctrdlist02.jsp&mn=NS_03_13_01), [목록 2](https://khs.go.kr/html/HtmlPage.do?pg=/seek/svmnctrdlist03.jsp&mn=NS_03_13_02))에서 한화문물연구원 보고서 41건을 엑셀로 내려받아 `data/reports.json`으로 바꾸고 jQuery `$.getJSON`으로 불러옴. 실제 API가 생기면 불러오는 주소만 바꾸면 되도록 구성
+  - 국가유산청 행정정보 > 매장유산 발굴조사의 [발굴조사 현황공개](https://khs.go.kr/html/HtmlPage.do?pg=/seek/svmnctrdlist02.jsp&mn=NS_03_13_01) · [발굴조사 보고서](https://khs.go.kr/html/HtmlPage.do?pg=/seek/svmnctrdlist03.jsp&mn=NS_03_13_02) 목록에서 한화문물연구원 보고서 41건을 엑셀로 내려받아 `data/reports.json`으로 바꾸고 jQuery `$.getJSON`으로 불러옴. 실제 API가 생기면 불러오는 주소만 바꾸면 되도록 구성
   - 지역(시도)·제출 연도 선택은 데이터에서 자동으로 만들고, 검색어는 보고서명·유적명·허가번호에서 찾음
   - 한 쪽에 10건씩 나누고, 검색 조건과 쪽 번호를 주소(`?region=경남&page=2`)에 남겨 새로고침하거나 주소를 공유해도 같은 목록이 보임
   - 현재 검색 결과 전체를 CSV로 내려받음. 엑셀에서 한글이 깨지지 않도록 파일 앞에 BOM을 붙임
