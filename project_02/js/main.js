@@ -39,8 +39,10 @@ $(function() {
             $('.btn_top').fadeOut(500)
         }
     })    // scroll_event
-    $('.btn_top').click(function(){
-        $(window).scrollTo(this.hash || 0, 500)
+    // href="#main"은 JS가 없을 때를 위한 대비. JS가 있으면 맨 위로 부드럽게 이동
+    $('.btn_top a').click(function(e){
+        e.preventDefault()
+        $(window).scrollTo(0, 500)
     }) // btn_top_event
     
     // PC 하위 메뉴: 상단 메뉴 버튼(Enter·Space)으로 열고 닫기, Esc나 메뉴 밖으로 초점이 나가면 닫기
