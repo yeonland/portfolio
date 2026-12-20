@@ -773,3 +773,6 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
    .navi span a {color: #767676;}
 
 }
+/* 메뉴에서 메인 섹션으로 이동할 때 고정 헤더에 가리지 않게 */
+#open, #ruins, .anchor_target {scroll-margin-top: 100px;}
+.anchor_target {display: block; height: 0;}

@@ -1,0 +1,20 @@
+/* 준비 중 안내 페이지 */
+.ready_box {padding: 24px 16px; margin-bottom: 60px; background: #f5f7fb; border-radius: 8px;}
+.ready_box p {font-size: 15px; line-height: 1.7; color: #444; word-break: keep-all;}
+.ready_links {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px;}
+.ready_links a {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 12px;
+    background: #fff; border: 1px solid #c9d2e6; border-radius: 6px;
+    font-size: 15px; font-weight: 600; color: #475775;
+}
+.ready_links a:hover {background: #475775; color: #fff;}
+.ready_links a:focus-visible {outline: 2px solid #6987D6; outline-offset: 2px;}
+
+@media all and (min-width: 601px) {
+    .ready_box {padding: 32px;}
+    .ready_links {grid-template-columns: repeat(4, minmax(0, 1fr));}
+}
+@media all and (min-width: 1025px) {
+    .ready_box {max-width: 760px;}
+}
