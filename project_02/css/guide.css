@@ -108,8 +108,9 @@
 .guide_head h2 .alias {
     margin-left: 4px;
     font-size: 0.8em;
+    font-family: inherit;
     font-weight: 400;
-    color: #666;
+    color: rgba(255, 255, 255, 0.8); /* 파란 제목 배경 위에서 흰 제목보다 한 단계 옅게 */
 }
 
 /* 발굴조사 보고서에 담기는 내용 (시행규칙 별표 2) */
