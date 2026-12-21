@@ -49,7 +49,20 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 }
 .slide-wrap {width: 100%; height: 100%; position: relative;}
 .slide {position: absolute; top: 0; left: 0; width: 100%; height: 100%;}
-.slide a {display: block; height: 100%;}
+.slides {position: relative;}
+.slide .slide_inner {display: block; height: 100%;}
+/* 자동 슬라이드 정지·재생 버튼 (사진 설명은 오른쪽 아래, 버튼은 왼쪽 아래) */
+.slide_toggle {
+    position: absolute; left: 12px; bottom: 12px; z-index: 2;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-width: 44px; height: 44px; padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 22px;
+    background: rgba(0, 0, 0, 0.55); color: #fff;
+    font: inherit; font-size: 14px; cursor: pointer;
+}
+.slide_toggle:hover {background: rgba(0, 0, 0, 0.75);}
+.slide_toggle:focus-visible {outline: 3px solid #fff; outline-offset: 2px;}
+.slide_toggle_icon {font-size: 12px; letter-spacing: -2px;}
 .slide span {
     position: absolute; bottom: 0; right: 0; max-width: 100%;
     font-size: 1rem; background: rgba(0, 0, 0, 0.6); color: #fff;
@@ -776,3 +789,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 /* 메뉴에서 메인 섹션으로 이동할 때 고정 헤더에 가리지 않게 */
 #open, #ruins, .anchor_target {scroll-margin-top: 100px;}
 .anchor_target {display: block; height: 0;}
+
+@media all and (min-width: 1025px) {
+    .slide_toggle {left: 24px; bottom: 24px; height: 48px; padding: 0 18px; font-size: 16px;}
+}

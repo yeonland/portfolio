@@ -1,12 +1,25 @@
 $(function() {
+    // main visual: 4초마다 다음 사진으로. 정지·재생 버튼으로 멈출 수 있고,
+    // '동작 줄이기'를 켠 사용자에게는 처음부터 멈춘 상태로 보여 줌
     $('.slide:gt(0)').hide()
-    setInterval(function(){
+    let slideTimer = null
+    function nextSlide() {
         // 사진이 겹쳐 바뀌는 동안 이전 사진 글자는 먼저 숨겨 글자끼리 겹치지 않게
         const $cur = $('.slide:first')
         $cur.find('span').fadeOut(300)
         $cur.fadeOut(2000, function() { $(this).find('span').show() }).next().fadeIn(2000)
         $cur.appendTo('.slide-wrap')
-    }, 4000)
+    }
+    const $toggle = $('.slide_toggle')
+    function setPlaying(play) {
+        clearInterval(slideTimer)
+        slideTimer = play ? setInterval(nextSlide, 4000) : null
+        $toggle.attr('aria-label', play ? '슬라이드 일시정지' : '슬라이드 재생')
+        $toggle.find('.slide_toggle_icon').text(play ? '❚❚' : '▶')
+        $toggle.find('.slide_toggle_txt').text(play ? '정지' : '재생')
+    }
+    $toggle.on('click', function() { setPlaying(!slideTimer) })
+    setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
     // mouseEvent_img_change_event_progress
     // 마우스(hover 가능한 기기)에서만 _on 이미지로 교체

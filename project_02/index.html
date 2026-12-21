@@ -153,27 +153,31 @@
     <main id="main">
         <h1 class="blind">한화문물연구원</h1>
 
-    <article class="slides header_bg" id="header">
+    <article class="slides header_bg" id="header" aria-roledescription="carousel" aria-label="주요 발굴 유적 사진">
         <ul class="slide-wrap">
             <li class="slide">
-                <a href="#">
+                <div class="slide_inner">
                     <span>김해 유하리유적 전경</span>
                     <img src="./img/visual01_kimhae_1900.jpg" alt="">
-                </a>
+                </div>
             </li>            <!-- mainvisual1 -->
             <li class="slide">
-                <a href="#">
+                <div class="slide_inner">
                     <span>하동 남산리고분군Ⅱ 1호분 전경</span>
                     <img src="./img/visual02_hadong_1900.jpg" alt="">
-                </a>
+                </div>
             </li>            <!-- mainvisual2 -->
             <li class="slide">
-                <a href="#">
+                <div class="slide_inner">
                     <span>함안 오곡리 고분군 13호분</span>
                     <img src="./img/visual03_haman_1900.jpg" alt="">
-                </a>
+                </div>
             </li>            <!-- mainvisual3 -->
         </ul>
+        <button type="button" class="slide_toggle" aria-label="슬라이드 일시정지">
+            <span class="slide_toggle_icon" aria-hidden="true">❚❚</span>
+            <span class="slide_toggle_txt" aria-hidden="true">정지</span>
+        </button>
     </article>    <!-- main visual -->
 
 
