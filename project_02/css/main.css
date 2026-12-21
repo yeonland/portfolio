@@ -12,7 +12,9 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     font-size: 2rem; text-align: center;
     padding-top: 50px; color: #475775;
 }
-.more {text-align: right; color: #767676; cursor: pointer;}
+.more {text-align: right; color: #767676;}
+.more:hover {text-decoration: underline;}
+.more:focus-visible {outline: 2px solid #4f6fc4; outline-offset: 2px;}
 .pb{ padding-bottom: 30px;}
 /* TOP 버튼: 모든 화면 공통 (PC는 아래 1025px~에서 크기·위치만 조정) */
 .btn_top {
@@ -301,7 +303,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     line-height: 30px; text-align: center;
     margin: 0 auto; border: 1px solid #475775;
 }
-.notice_news_more a {color: #475775;}
+.notice_news_more a {display: block; color: #475775;}
 
 /* link site */
 .link_site_pc {display: none;}
