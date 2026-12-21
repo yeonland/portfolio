@@ -23,8 +23,8 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     background-color: #475775; border: 1px solid white;
 }
 .btn_top a {display: block; color: white;}
-/* 현장공개, 유적 갤러리 */
-.open, .ruins {
+/* 유적 갤러리 (썸네일을 눌러 큰 사진 교체) */
+.open {
     width: 100%; padding: 0 16px; box-sizing: border-box;}
 .open_header {
     display: grid; grid-template-columns: 1fr auto 1fr;
@@ -303,16 +303,6 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 }
 .notice_news_more a {color: #475775;}
 
-/* ruins gallery */
-.ruins {display: flex; flex-wrap: wrap;margin: 0 0 20px; padding: 0 16px;}
-.ruins .open_header {flex: 0 0 100%; width: 100%;}   /* 제목·더보기 한 줄 차지 (현장공개와 같은 배치) */
-.ruins .ruins_box {width: calc(50% - 10px); margin: 5px; cursor: pointer;}
-.ruins .ruins_box .ruins_img img {width: 100%;}
-.ruins .ruins_box .ruins_txt {
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    margin-top: 5px;
-}
-
 /* link site */
 .link_site_pc {display: none;}
 .link_site_mobile {margin: 10px 0;}
@@ -574,7 +564,6 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
 
     .notice_news_mobile .notice_news_sheet .tab_sheet ul li {font-size: 1.25rem;}
-    .ruins_txt {font-size: 1.25rem;}
     .link_site_mobile {width: 100%; display: flex;}
     .link_site_mobile div {width: 12.5%; height: 40px; flex-wrap: nowrap;}
 }
@@ -784,10 +773,6 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     .notice_news_box .more {float: right; padding-top: 20px; padding-right: 10px;}
     .notice_news_date {margin-top: -30px; float: right;}
     
-    /* ruins */
-    .ruins {display:flex; flex-wrap: wrap; width: 100%; margin: 0 20px}
-    .ruins .open_header {flex: 0 0 100%; width: 100%;}
-    .ruins .ruins_box {width: calc(25% - 10px); margin: 5px;}
     /* linkSite */
     .link_site_mobile {display: none;}
     .link_site_pc {
@@ -808,7 +793,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
 }
 /* 메뉴에서 메인 섹션으로 이동할 때 고정 헤더에 가리지 않게 */
-#open, #ruins, .anchor_target {scroll-margin-top: 100px;}
+#ruins, .anchor_target {scroll-margin-top: 100px;}
 .anchor_target {display: block; height: 0;}
 
 @media all and (min-width: 1025px) {
@@ -831,4 +816,17 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     }
     .slide_toggle:hover::after,
     .slide_toggle:focus-visible::after {opacity: 1; transform: none;}
+}
+
+/* 유적 갤러리: 사진 비율(260:150)에 맞추고 큰 사진 아래 캡션 표시 */
+.open.gallery .open_box .open_img .open_img_btn {aspect-ratio: 26 / 15;}
+.open.gallery .open_box .open_img_sheet {aspect-ratio: auto; overflow: visible;}
+.open.gallery .open_box .open_img_sheet .sheet {height: auto;}
+.open.gallery .open_box .open_img_sheet figure {margin: 0;}
+.open.gallery .open_box .open_img_sheet .sheet img {aspect-ratio: 26 / 15; height: auto;}
+.open.gallery figcaption {
+    margin-top: 8px; font-size: 14px; line-height: 1.5; color: #444; word-break: keep-all;
+}
+@media all and (min-width: 1025px) {
+    .open.gallery figcaption {font-size: 16px;}
 }
