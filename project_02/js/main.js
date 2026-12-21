@@ -89,37 +89,34 @@ $(function() {
         if ($menuBox.hasClass('open') && !$(e.target).closest('.gnb_pc, .menu_box_pc').length) setMenu(false)
     })
 
-    // 현장공개
-    $('.open_img_btn').click(function() {
-        // 1. 클릭한 버튼의 인덱스 가져오기
-        let index = $(this).data('index');
-        
-        // 2. 버튼 활성화 상태 표시
-        $('.open_img_btn').removeClass('on');
-        $(this).addClass('on');
+    // 현장공개: 썸네일 버튼을 누르면(마우스·Enter·Space) 큰 사진 교체
+    const $openBtns = $('.open_img_btn button')
+    $openBtns.on('click', function() {
+        const index = $(this).data('index')
+        $openBtns.attr('aria-pressed', 'false').parent().removeClass('on')
+        $(this).attr('aria-pressed', 'true').parent().addClass('on')
+        $('.sheet').removeClass('on').hide().eq(index).addClass('on').fadeIn(300)
+    })
 
-        // 3. 모든 sheet 숨기기 + 선택한 인덱스만 fade 효과로 보여주기
-        $('.sheet').removeClass('on').hide().eq(index).addClass('on').fadeIn(300);
-    });
-    // 공지사항 탭
-    const $noticeTab = $('.notice_news_tab .tab');
-    const $noticeSheet = $('.notice_news_sheet .tab_sheet');
-
-    $noticeTab.on('click', function () {
-        const index = $noticeTab.index(this);
-
-        $noticeTab
-            .removeClass('on')
-            .attr('aria-selected', 'false');
-
-        $(this)
-            .addClass('on')
-            .attr('aria-selected', 'true');
-
-        $noticeSheet
-            .removeClass('on_sheet')
-            .eq(index)
-            .addClass('on_sheet');
-    });
+    // 공지사항·언론보도 탭 (모바일·태블릿)
+    // 선택된 탭만 Tab 키로 들어오고(tabindex 0), 탭끼리는 ←→ Home End로 이동하며 바로 전환
+    const $noticeTab = $('.notice_news_tab .tab')
+    const $noticeSheet = $('.notice_news_sheet .tab_sheet')
+    function selectTab(index, focus) {
+        $noticeTab.removeClass('on').attr({'aria-selected': 'false', tabindex: '-1'})
+        const $tab = $noticeTab.eq(index).addClass('on').attr({'aria-selected': 'true', tabindex: '0'})
+        $noticeSheet.removeClass('on_sheet').attr('hidden', '')
+            .eq(index).addClass('on_sheet').removeAttr('hidden')
+        if (focus) $tab.trigger('focus')
+    }
+    $noticeTab.on('click', function() { selectTab($noticeTab.index(this)) })
+    $noticeTab.on('keydown', function(e) {
+        const last = $noticeTab.length - 1
+        const cur = $noticeTab.index(this)
+        const next = {ArrowRight: cur === last ? 0 : cur + 1, ArrowLeft: cur === 0 ? last : cur - 1, Home: 0, End: last}[e.key]
+        if (next === undefined) return
+        e.preventDefault()
+        selectTab(next, true)
+    })
 })    // jqueary
 
