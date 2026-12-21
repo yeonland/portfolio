@@ -174,10 +174,12 @@
                 </div>
             </li>            <!-- mainvisual3 -->
         </ul>
-        <button type="button" class="slide_toggle" aria-label="슬라이드 일시정지">
-            <span class="slide_toggle_icon" aria-hidden="true">❚❚</span>
+        <button type="button" class="slide_toggle" aria-label="슬라이드 일시정지" data-tip="슬라이드 일시정지">
+            <svg class="icon_pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+            <svg class="icon_play" viewBox="0 0 16 16" aria-hidden="true" focusable="false" hidden><path d="M4 2.2v11.6c0 .6.7 1 1.2.6l9-5.8c.5-.3.5-1 0-1.3l-9-5.8C4.7 1.2 4 1.6 4 2.2z"/></svg>
             <span class="slide_toggle_txt" aria-hidden="true">정지</span>
         </button>
+        <p class="slide_status" role="status"></p>
     </article>    <!-- main visual -->
 
 

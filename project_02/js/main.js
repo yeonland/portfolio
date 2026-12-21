@@ -11,14 +11,25 @@ $(function() {
         $cur.appendTo('.slide-wrap')
     }
     const $toggle = $('.slide_toggle')
-    function setPlaying(play) {
+    const $status = $('.slide_status')
+    let statusTimer = null
+    function setPlaying(play, announce) {
         clearInterval(slideTimer)
         slideTimer = play ? setInterval(nextSlide, 4000) : null
-        $toggle.attr('aria-label', play ? '슬라이드 일시정지' : '슬라이드 재생')
-        $toggle.find('.slide_toggle_icon').text(play ? '❚❚' : '▶')
+        const label = play ? '슬라이드 일시정지' : '슬라이드 재생'
+        $toggle.attr({'aria-label': label, 'data-tip': label})
+        // SVG 요소에는 hidden 프로퍼티가 없어서 속성(attr)으로 바꿈
+        $toggle.find(play ? '.icon_play' : '.icon_pause').attr('hidden', '')
+        $toggle.find(play ? '.icon_pause' : '.icon_play').removeAttr('hidden')
         $toggle.find('.slide_toggle_txt').text(play ? '정지' : '재생')
+        if (announce) {
+            // 누른 뒤 상태를 잠깐 보여 줌 (모바일은 화면에, PC는 화면 낭독기에만)
+            clearTimeout(statusTimer)
+            $status.text(play ? '재생 중' : '정지됨').addClass('show')
+            statusTimer = setTimeout(function() { $status.removeClass('show') }, 1500)
+        }
     }
-    $toggle.on('click', function() { setPlaying(!slideTimer) })
+    $toggle.on('click', function() { setPlaying(!slideTimer, true) })
     setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
     // mouseEvent_img_change_event_progress
