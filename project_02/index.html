@@ -80,7 +80,7 @@
                             <p><a href="#notice">공지사항</a></p>
                             <p><a href="./sub/ready.html?menu=%EC%9E%90%EC%9C%A0%EA%B2%8C%EC%8B%9C%ED%8C%90">자유게시판</a></p>
                             <p><a href="#notice">언론보도</a></p>
-                            <p><a href="#open">현장공개</a></p>
+                            <p><a href="./sub/ready.html?menu=%ED%98%84%EC%9E%A5%EA%B3%B5%EA%B0%9C">현장공개</a></p>
                             <p><a href="#site">관련사이트</a></p>
                         </div>
                         <div class="menu_box menu_box05">
@@ -133,7 +133,7 @@
                     <li><a href="#notice">공지사항</a></li>
                     <li><a href="./sub/ready.html?menu=%EC%9E%90%EC%9C%A0%EA%B2%8C%EC%8B%9C%ED%8C%90">자유게시판</a></li>
                     <li><a href="#notice">언론보도</a></li>
-                    <li><a href="#open">현장공개</a></li>
+                    <li><a href="./sub/ready.html?menu=%ED%98%84%EC%9E%A5%EA%B3%B5%EA%B0%9C">현장공개</a></li>
                     <li><a href="#site">관련사이트</a></li>
                 </ul>
                 <ul>
@@ -305,29 +305,48 @@
         </section>        <!-- banner_metapo -->
 
         
-        <section class="open" id="open">
+        <section class="open gallery" id="ruins" aria-labelledby="gallery_title">
             <div class="open_header">
-                <h2 class="sub_title">현장공개</h2>
+                <h2 class="sub_title" id="gallery_title">유적 갤러리</h2>
                 <span class="more">+ 더보기</span>
             </div>
-            
-        
-            <article class="open_box">
-                <ul class="open_img">
-                    <li class="open_img_btn on"><button type="button" aria-pressed="true" aria-controls="open_view" data-index="0"><img src="./img/open_01.jpg" alt=""><span class="blind">현장공개 사진 1 크게 보기</span></button></li>
-                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="open_view" data-index="1"><img src="./img/open_02.jpg" alt=""><span class="blind">현장공개 사진 2 크게 보기</span></button></li>
-                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="open_view" data-index="2"><img src="./img/open_03.jpg" alt=""><span class="blind">현장공개 사진 3 크게 보기</span></button></li>
-                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="open_view" data-index="3"><img src="./img/open_04.jpg" alt=""><span class="blind">현장공개 사진 4 크게 보기</span></button></li>
+
+            <div class="open_box">
+                <ul class="open_img" aria-label="유적 사진 선택">
+                    <li class="open_img_btn on"><button type="button" aria-pressed="true" aria-controls="gallery_view" data-index="0"><img src="./img/ruins01.jpg" alt=""><span class="thumb_name" aria-hidden="true">거창 무릉리 고분군</span><span class="blind">거창 창포원에서 바라본 거창 무릉리 고분군 원경 크게 보기</span></button></li>
+                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="gallery_view" data-index="1"><img src="./img/ruins02.jpg" alt=""><span class="thumb_name" aria-hidden="true">무릉리고분군 M49호분</span><span class="blind">거창 무릉리고분군 Ⅱ지구 M49호분 조사 후 전경 크게 보기</span></button></li>
+                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="gallery_view" data-index="2"><img src="./img/ruins03.jpg" alt=""><span class="thumb_name" aria-hidden="true">M49호분 15호 석곽묘 유물</span><span class="blind">거창 무릉리고분군 Ⅱ지구 M49호분 15호 석곽묘 출토 유물 크게 보기</span></button></li>
+                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="gallery_view" data-index="3"><img src="./img/ruins04.jpg" alt=""><span class="thumb_name" aria-hidden="true">평해읍성 외벽부</span><span class="blind">평해읍성 외벽부 세부사진(울진군 평해리 899-4번지) 크게 보기</span></button></li>
                 </ul>
-                
-                <ul class="open_img_sheet" id="open_view">
-                    <li class="sheet on"><img src="./img/open_01.jpg" alt="현장공개 사진 1: 발굴 현장에서 참석자들이 출토된 토기를 둘러보는 모습"></li>
-                    <li class="sheet"><img src="./img/open_02.jpg" alt="현장공개 사진 2: 석곽 유구 앞에 모인 참석자들이 조사 설명을 듣는 모습"></li>
-                    <li class="sheet"><img src="./img/open_03.jpg" alt="현장공개 사진 3: 돌무지 유구를 사이에 두고 조사원이 현장을 설명하는 모습"></li>
-                    <li class="sheet"><img src="./img/open_04.jpg" alt="현장공개 사진 4: 조사 구역을 따라 참석자들이 자료를 들고 유구를 살펴보는 모습"></li>
+
+                <ul class="open_img_sheet" id="gallery_view">
+                    <li class="sheet on">
+                        <figure>
+                            <img src="./img/ruins01.jpg" alt="거창 창포원에서 바라본 거창 무릉리 고분군 원경">
+                            <figcaption>거창 창포원에서 바라본 거창 무릉리 고분군 원경</figcaption>
+                        </figure>
+                    </li>
+                    <li class="sheet">
+                        <figure>
+                            <img src="./img/ruins02.jpg" alt="거창 무릉리고분군 Ⅱ지구 M49호분 조사 후 전경">
+                            <figcaption>거창 무릉리고분군 Ⅱ지구 M49호분 조사 후 전경</figcaption>
+                        </figure>
+                    </li>
+                    <li class="sheet">
+                        <figure>
+                            <img src="./img/ruins03.jpg" alt="거창 무릉리고분군 Ⅱ지구 M49호분 15호 석곽묘 출토 유물">
+                            <figcaption>거창 무릉리고분군 Ⅱ지구 M49호분 15호 석곽묘 출토 유물</figcaption>
+                        </figure>
+                    </li>
+                    <li class="sheet">
+                        <figure>
+                            <img src="./img/ruins04.jpg" alt="평해읍성 외벽부 세부사진(울진군 평해리 899-4번지)">
+                            <figcaption>평해읍성 외벽부 세부사진(울진군 평해리 899-4번지)</figcaption>
+                        </figure>
+                    </li>
                 </ul>
-            </article>
-        </section>        <!-- open -->
+            </div>
+        </section>        <!-- ruins gallery -->
 
         <span id="notice" class="anchor_target"></span>
         <section class="notice_news_mobile">
@@ -535,38 +554,6 @@
         </section>
     
         
-        <section class="ruins" id="ruins">
-            <div class="open_header">
-                <h2 class="sub_title">유적 갤러리</h2>
-                <span class="more">+ 더보기</span>
-            </div>
-            <div class="ruins_box">
-                <div class="ruins_img">
-                    <img src="./img/ruins01.jpg" alt="ruins_gallery01">
-                </div>
-                <p class="ruins_txt">거창 창포원에서 바라본 거창 무릉리 고분군 원경</p>
-            </div>
-            <div class="ruins_box">
-                <div class="ruins_img">
-                    <img src="./img/ruins02.jpg" alt="ruins_gallery02">
-                </div>
-                <p class="ruins_txt">거창 무릉리고분군 Ⅱ지구 M49호분 조사 후 전경</p>
-            </div>
-            <div class="ruins_box">
-                <div class="ruins_img">
-                    <img src="./img/ruins03.jpg" alt="ruins_gallery03">
-                </div>
-                <p class="ruins_txt">거창 무릉리고분군 Ⅱ지구 M49호분 15호 석곽묘 출토 유물</p>
-            </div>
-            <div class="ruins_box">
-                <div class="ruins_img">
-                    <img src="./img/ruins04.jpg" alt="ruins_gallery04">
-                </div>
-                <p class="ruins_txt">평해읍성 외벽부 세부사진(울진군 평해리 899-4번지)</p>
-            </div>
-        </section>        <!-- ruins gallery -->
-
-
         <span id="site" class="anchor_target"></span>
         <div class="link_site_mobile">
             <div class="link_site">
