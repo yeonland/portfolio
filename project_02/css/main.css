@@ -830,3 +830,30 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 @media all and (min-width: 1025px) {
     .open.gallery figcaption {font-size: 16px;}
 }
+
+/* 갤러리 썸네일 호버: PC에서만 유적명이 아래에서 올라옴 (키보드 초점에도 같은 효과) */
+.open.gallery .thumb_name {display: none;}
+@media all and (min-width: 1025px) {
+    .open.gallery .open_box .open_img .open_img_btn button {position: relative; overflow: hidden;}
+    .open.gallery .thumb_name {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        display: block; padding: 28px 12px 10px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+        color: #fff; font-size: 15px; font-weight: 500; text-align: left; line-height: 1.4;
+        opacity: 0; transform: translateY(12px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .open.gallery .open_img_btn button:hover .thumb_name,
+    .open.gallery .open_img_btn button:focus-visible .thumb_name {opacity: 1; transform: none;}
+    /* 호버 시 사진을 흐리게 하던 기존 효과 대신 살짝 확대 */
+    .open.gallery .open_box .open_img .open_img_btn:hover img {opacity: 1;}
+    .open.gallery .open_img_btn img {transition: transform 0.4s ease;}
+    .open.gallery .open_img_btn button:hover img,
+    .open.gallery .open_img_btn button:focus-visible img {transform: scale(1.05);}
+}
+@media (prefers-reduced-motion: reduce) {
+    .open.gallery .thumb_name {transform: none; transition: opacity 0.2s;}
+    .open.gallery .open_img_btn img {transition: none;}
+    .open.gallery .open_img_btn button:hover img,
+    .open.gallery .open_img_btn button:focus-visible img {transform: none;}
+}
