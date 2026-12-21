@@ -242,6 +242,13 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     object-fit: cover;
 }
 .open .open_box .open_img .open_img_btn:hover img {opacity: 0.5;}
+/* 썸네일은 button: 기본 모양을 지우고 칸을 꽉 채움 */
+.open .open_box .open_img .open_img_btn button {
+    display: block; width: 100%; height: 100%;
+    padding: 0; border: 0; background: none; cursor: pointer;
+}
+.open .open_box .open_img .open_img_btn button:focus-visible {outline: 3px solid #6987D6; outline-offset: -3px;}
+.notice_news_tab .tab:focus-visible {outline: 2px solid #6987D6; outline-offset: -2px;}
 
 /* notice news box */
 .notice_news_pc {display: none;}

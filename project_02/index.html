@@ -314,17 +314,17 @@
         
             <article class="open_box">
                 <ul class="open_img">
-                    <li class="open_img_btn on" data-index="0"><img src="./img/open_01.jpg" alt="현장공개 사진 1"></li>
-                    <li class="open_img_btn" data-index="1"><img src="./img/open_02.jpg" alt="현장공개 사진 2"></li>
-                    <li class="open_img_btn" data-index="2"><img src="./img/open_03.jpg" alt="현장공개 사진 3"></li>
-                    <li class="open_img_btn" data-index="3"><img src="./img/open_04.jpg" alt="현장공개 사진 4"></li>
+                    <li class="open_img_btn on"><button type="button" aria-pressed="true" aria-controls="open_view" data-index="0"><img src="./img/open_01.jpg" alt=""><span class="blind">현장공개 사진 1 크게 보기</span></button></li>
+                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="open_view" data-index="1"><img src="./img/open_02.jpg" alt=""><span class="blind">현장공개 사진 2 크게 보기</span></button></li>
+                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="open_view" data-index="2"><img src="./img/open_03.jpg" alt=""><span class="blind">현장공개 사진 3 크게 보기</span></button></li>
+                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="open_view" data-index="3"><img src="./img/open_04.jpg" alt=""><span class="blind">현장공개 사진 4 크게 보기</span></button></li>
                 </ul>
                 
-                <ul class="open_img_sheet">
-                    <li class="sheet on"><img src="./img/open_01.jpg" alt="현장공개 사진 1 크게보기"></li>
-                    <li class="sheet"><img src="./img/open_02.jpg" alt="현장공개 사진 2 크게보기"></li>
-                    <li class="sheet"><img src="./img/open_03.jpg" alt="현장공개 사진 3 크게보기"></li>
-                    <li class="sheet"><img src="./img/open_04.jpg" alt="현장공개 사진 4 크게보기"></li>
+                <ul class="open_img_sheet" id="open_view">
+                    <li class="sheet on"><img src="./img/open_01.jpg" alt="현장공개 사진 1: 발굴 현장에서 참석자들이 출토된 토기를 둘러보는 모습"></li>
+                    <li class="sheet"><img src="./img/open_02.jpg" alt="현장공개 사진 2: 석곽 유구 앞에 모인 참석자들이 조사 설명을 듣는 모습"></li>
+                    <li class="sheet"><img src="./img/open_03.jpg" alt="현장공개 사진 3: 돌무지 유구를 사이에 두고 조사원이 현장을 설명하는 모습"></li>
+                    <li class="sheet"><img src="./img/open_04.jpg" alt="현장공개 사진 4: 조사 구역을 따라 참석자들이 자료를 들고 유구를 살펴보는 모습"></li>
                 </ul>
             </article>
         </section>        <!-- open -->
@@ -332,13 +332,15 @@
         <span id="notice" class="anchor_target"></span>
         <section class="notice_news_mobile">
             
-            <div class="notice_news_tab" role="tablist">
+            <div class="notice_news_tab" role="tablist" aria-label="공지사항·언론보도">
                 <button
                     type="button"
                     class="tab on"
                     role="tab"
+                    id="notice_tab"
                     aria-selected="true"
-                    aria-controls="notice_panel">
+                    aria-controls="notice_panel"
+                    tabindex="0">
                     공지사항
                 </button>
 
@@ -346,14 +348,16 @@
                     type="button"
                     class="tab"
                     role="tab"
+                    id="news_tab"
                     aria-selected="false"
-                    aria-controls="news_panel">
+                    aria-controls="news_panel"
+                    tabindex="-1">
                     언론보도
                 </button>
             </div>
 
             <div class="notice_news_sheet">
-                <div class="notice_sheet tab_sheet on_sheet">
+                <div class="notice_sheet tab_sheet on_sheet" id="notice_panel" role="tabpanel" aria-labelledby="notice_tab">
                     <ul>
                         <li>
                             <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
@@ -388,7 +392,7 @@
                         <li class="notice_news_more"><a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">+ 더보기</a></li>
                     </ul>
                 </div>                <!-- notice list -->
-                <div class="news_sheet tab_sheet">
+                <div class="news_sheet tab_sheet" id="news_panel" role="tabpanel" aria-labelledby="news_tab" hidden>
                     <ul>
                         <li>
                             <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
