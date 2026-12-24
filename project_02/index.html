@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+    <!-- Google 태그 (Google Analytics) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M262NKNC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>한화문물연구원</title>
@@ -53,34 +60,34 @@
                     <div class="gnb_menu_wrap">
                         <div class="menu_box menu_box01">
                             <p><a href="./sub/index.html">인사말</a></p>
-                            <p><a href="#!">연혁</a></p>
-                            <p><a href="#!">CI 소개</a></p> 
-                            <p><a href="#!">조직도</a></p>
-                            <p><a href="#!">오시는 길</a></p>
+                            <p><a href="./sub/ready.html?menu=%EC%97%B0%ED%98%81">연혁</a></p>
+                            <p><a href="./sub/ready.html?menu=CI%20%EC%86%8C%EA%B0%9C">CI 소개</a></p> 
+                            <p><a href="./sub/ready.html?menu=%EC%A1%B0%EC%A7%81%EB%8F%84">조직도</a></p>
+                            <p><a href="./sub/ready.html?menu=%EC%98%A4%EC%8B%9C%EB%8A%94%20%EA%B8%B8">오시는 길</a></p>
                         </div>
                         <div class="menu_box menu_box02">
-                            <p><a href="#!">지표조사</a></p>
-                            <p><a href="#!">발굴조사</a></p>
+                            <p><a href="./sub/ready.html?menu=%EC%A7%80%ED%91%9C%EC%A1%B0%EC%82%AC">지표조사</a></p>
+                            <p><a href="./sub/ready.html?menu=%EB%B0%9C%EA%B5%B4%EC%A1%B0%EC%82%AC">발굴조사</a></p>
                         </div>
                         <div class="menu_box menu_box03">
-                            <p><a href="#!">지표조사</a></p>
-                            <p><a href="#!">참관조사</a></p>
-                            <p><a href="#!">표본·시굴조사</a></p>
-                            <p><a href="#!">발굴조사</a></p>
+                            <p><a href="./sub/guide.html#survey">지표조사</a></p>
+                            <p><a href="./sub/guide.html#observe">참관조사</a></p>
+                            <p><a href="./sub/guide.html#trial">표본·시굴조사</a></p>
+                            <p><a href="./sub/guide.html#excavation">발굴조사</a></p>
                             <p><a href="https://www.e-minwon.go.kr/srvy/SrvyIndex.do" target="_blank" rel="noopener noreferrer">조사경비계산<span class="blind">(새 창)</span></a></p>
                         </div>
                         <div class="menu_box menu_box04">
-                            <p><a href="#!">공지사항</a></p>
-                            <p><a href="#!">자유게시판</a></p>
-                            <p><a href="#!">언론보도</a></p>
-                            <p><a href="#!">현장공개</a></p>
-                            <p><a href="#!">관련사이트</a></p>
+                            <p><a href="#notice">공지사항</a></p>
+                            <p><a href="./sub/ready.html?menu=%EC%9E%90%EC%9C%A0%EA%B2%8C%EC%8B%9C%ED%8C%90">자유게시판</a></p>
+                            <p><a href="#notice">언론보도</a></p>
+                            <p><a href="./sub/ready.html?menu=%ED%98%84%EC%9E%A5%EA%B3%B5%EA%B0%9C">현장공개</a></p>
+                            <p><a href="#site">관련사이트</a></p>
                         </div>
                         <div class="menu_box menu_box05">
-                            <p><a href="#!">발간보고서</a></p>
-                            <p><a href="#!">유적 갤러리</a></p>
-                            <p><a href="#!">자료검색</a></p>
-                            <p><a href="#!">자료요청</a></p>
+                            <p><a href="./sub/report.html">발간보고서</a></p>
+                            <p><a href="#ruins">유적 갤러리</a></p>
+                            <p><a href="./sub/report.html">자료검색</a></p>
+                            <p><a href="./sub/ready.html?menu=%EC%9E%90%EB%A3%8C%EC%9A%94%EC%B2%AD">자료요청</a></p>
                         </div>
                     </div>
                 </div>
@@ -89,51 +96,51 @@
             <nav class="top_gnb_pc" aria-label="상단 메뉴">
                 <ul>
                     <li><a href="./index.html">HOME</a></li>
-                    <li><a href="#!">LOGIN</a></li>
-                    <li><a href="#!">JOIN</a></li>
+                    <li><a href="./sub/ready.html?menu=%EB%A1%9C%EA%B7%B8%EC%9D%B8">LOGIN</a></li>
+                    <li><a href="./sub/ready.html?menu=%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85">JOIN</a></li>
                     <li><a href="https://only.webhard.co.kr/" target="_blank">웹하드</a></li>
                 </ul>
             </nav>            <!-- top_gnb_pc -->
             <nav class="gnb_pc" aria-label="주 메뉴">
                 <ul>
-                    <li>연구원 소개</li>
-                    <li>조사현황</li>
-                    <li>조사의뢰</li>
-                    <li>커뮤니티</li>
-                    <li>자료실</li>
+                    <li><button type="button" aria-expanded="false" aria-controls="menu_box_pc">연구원 소개</button></li>
+                    <li><button type="button" aria-expanded="false" aria-controls="menu_box_pc">조사현황</button></li>
+                    <li><button type="button" aria-expanded="false" aria-controls="menu_box_pc">조사의뢰</button></li>
+                    <li><button type="button" aria-expanded="false" aria-controls="menu_box_pc">커뮤니티</button></li>
+                    <li><button type="button" aria-expanded="false" aria-controls="menu_box_pc">자료실</button></li>
                 </ul>
             </nav>            <!-- gnb pc -->
-            <div class="menu_box_pc">
+            <div class="menu_box_pc" id="menu_box_pc">
                 <ul>
                     <li><a href="./sub/index.html">인사말</a></li>
-                    <li><a href="#!">연혁</a></li>
-                    <li><a href="#!">CI 소개</a></li>
-                    <li><a href="#!">조직도</a></li>
-                    <li><a href="#!">오시는 길</a></li>
+                    <li><a href="./sub/ready.html?menu=%EC%97%B0%ED%98%81">연혁</a></li>
+                    <li><a href="./sub/ready.html?menu=CI%20%EC%86%8C%EA%B0%9C">CI 소개</a></li>
+                    <li><a href="./sub/ready.html?menu=%EC%A1%B0%EC%A7%81%EB%8F%84">조직도</a></li>
+                    <li><a href="./sub/ready.html?menu=%EC%98%A4%EC%8B%9C%EB%8A%94%20%EA%B8%B8">오시는 길</a></li>
                 </ul> 
                 <ul>
-                    <li><a href="#!">지표조사</a></li>
-                    <li><a href="#!">발굴조사</a></li>
+                    <li><a href="./sub/ready.html?menu=%EC%A7%80%ED%91%9C%EC%A1%B0%EC%82%AC">지표조사</a></li>
+                    <li><a href="./sub/ready.html?menu=%EB%B0%9C%EA%B5%B4%EC%A1%B0%EC%82%AC">발굴조사</a></li>
                 </ul>
                 <ul>
-                    <li><a href="#!">지표조사</a></li>
-                    <li><a href="#!">참관조사</a></li>
-                    <li><a href="#!">표본·시굴</a></li>
-                    <li><a href="#!">발굴조사</a></li>
+                    <li><a href="./sub/guide.html#survey">지표조사</a></li>
+                    <li><a href="./sub/guide.html#observe">참관조사</a></li>
+                    <li><a href="./sub/guide.html#trial">표본·시굴</a></li>
+                    <li><a href="./sub/guide.html#excavation">발굴조사</a></li>
                     <li><a href="https://www.e-minwon.go.kr/srvy/SrvyIndex.do" target="_blank" rel="noopener noreferrer">경비계산<span class="blind">(새 창)</span></a></li>
                 </ul>
                 <ul>
-                    <li><a href="#!">공지사항</a></li>
-                    <li><a href="#!">자유게시판</a></li>
-                    <li><a href="#!">언론보도</a></li>
-                    <li><a href="#!">현장공개</a></li>
-                    <li><a href="#!">관련사이트</a></li>
+                    <li><a href="#notice">공지사항</a></li>
+                    <li><a href="./sub/ready.html?menu=%EC%9E%90%EC%9C%A0%EA%B2%8C%EC%8B%9C%ED%8C%90">자유게시판</a></li>
+                    <li><a href="#notice">언론보도</a></li>
+                    <li><a href="./sub/ready.html?menu=%ED%98%84%EC%9E%A5%EA%B3%B5%EA%B0%9C">현장공개</a></li>
+                    <li><a href="#site">관련사이트</a></li>
                 </ul>
                 <ul>
-                    <li><a href="#!">발간보고서</a></li>
-                    <li><a href="#!">유적 갤러리</a></li>
-                    <li><a href="#!">자료검색</a></li>
-                    <li><a href="#!">자료요청</a></li>
+                    <li><a href="./sub/report.html">발간보고서</a></li>
+                    <li><a href="#ruins">유적 갤러리</a></li>
+                    <li><a href="./sub/report.html">자료검색</a></li>
+                    <li><a href="./sub/ready.html?menu=%EC%9E%90%EB%A3%8C%EC%9A%94%EC%B2%AD">자료요청</a></li>
                 </ul>
             </div>
             <!-- menu box -->
@@ -146,40 +153,46 @@
     <main id="main">
         <h1 class="blind">한화문물연구원</h1>
 
-    <article class="slides header_bg" id="header">
+    <article class="slides header_bg" id="header" aria-roledescription="carousel" aria-label="주요 발굴 유적 사진">
         <ul class="slide-wrap">
             <li class="slide">
-                <a href="#">
+                <div class="slide_inner">
                     <span>김해 유하리유적 전경</span>
                     <img src="./img/visual01_kimhae_1900.jpg" alt="">
-                </a>
+                </div>
             </li>            <!-- mainvisual1 -->
             <li class="slide">
-                <a href="#">
+                <div class="slide_inner">
                     <span>하동 남산리고분군Ⅱ 1호분 전경</span>
                     <img src="./img/visual02_hadong_1900.jpg" alt="">
-                </a>
+                </div>
             </li>            <!-- mainvisual2 -->
             <li class="slide">
-                <a href="#">
+                <div class="slide_inner">
                     <span>함안 오곡리 고분군 13호분</span>
                     <img src="./img/visual03_haman_1900.jpg" alt="">
-                </a>
+                </div>
             </li>            <!-- mainvisual3 -->
         </ul>
+        <button type="button" class="slide_toggle" aria-label="슬라이드 일시정지" data-tip="슬라이드 일시정지">
+            <svg class="icon_pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+            <svg class="icon_play" viewBox="0 0 16 16" aria-hidden="true" focusable="false" hidden><path d="M4 2.2v11.6c0 .6.7 1 1.2.6l9-5.8c.5-.3.5-1 0-1.3l-9-5.8C4.7 1.2 4 1.6 4 2.2z"/></svg>
+            <span class="slide_toggle_txt" aria-hidden="true">정지</span>
+        </button>
+        <p class="slide_status" role="status"></p>
     </article>    <!-- main visual -->
 
 
-    <div class="btn_top"><a href="#!">↑</a></div>
+    <div class="btn_top"><a href="#main" aria-label="맨 위로">↑</a></div>
 
 
     <div class="wrap">
         <h2 class="sub_title">문화재 조사절차</h2>
         <section class="progress pb">
             <div class="progress_box">
-                <a href="#!">
+                <a href="./sub/guide.html#survey">
                     <div class="progress_img">
-                        <img src="./img/process_icon01_off.png" alt="process_icon01">
+                        <img src="./img/process_icon01_off.png" alt="">
                     </div>
                     <div class="progress_txt">
                         <p class="tit">지표조사</p>
@@ -189,9 +202,9 @@
             </div>            <!-- progress_box 01 지표조사 -->
 
             <div class="progress_box">
-                <a href="#!">
+                <a href="./sub/guide.html#observe">
                     <div class="progress_img">
-                        <img src="./img/process_icon02_off.png" alt="process_icon02">
+                        <img src="./img/process_icon02_off.png" alt="">
                     </div>
                     <div class="progress_txt">
                         <p class="tit">참관조사</p>
@@ -201,9 +214,9 @@
             </div>            <!-- progress_box 02 참관조사 -->
 
             <div class="progress_box">
-                <a href="#!">
+                <a href="./sub/guide.html#trial">
                     <div class="progress_img">
-                        <img src="./img/process_icon03_off.png" alt="process_icon03">
+                        <img src="./img/process_icon03_off.png" alt="">
                     </div>
                     <div class="progress_txt">
                         <p class="tit">표본·시굴조사</p>
@@ -213,9 +226,9 @@
             </div>            <!-- progress_box 03 표본·시굴조사 -->
             
             <div class="progress_box">
-                <a href="#!">
+                <a href="./sub/guide.html#excavation">
                     <div class="progress_img">
-                        <img src="./img/process_icon04_off.png" alt="process_icon04">
+                        <img src="./img/process_icon04_off.png" alt="">
                     </div>
                     <div class="progress_txt">
                         <p class="tit">발굴조사</p>
@@ -245,9 +258,9 @@
             </div>            <!-- banner -->
             <div class="metapo">
                 <div class="metapo_box">
-                    <a href="#!">
+                    <a href="./sub/report.html">
                         <p class="metapo_txt">
-                            <span class="metapo_name">발간보고서</span>
+                            <span class="metapo_name">발간<wbr>보고서</span>
                             <span class="metapo_more">+ 더보기</span>
                         </p>
                         <div class="metapo_img">
@@ -256,7 +269,7 @@
                     </a>
                 </div>                <!-- metapo_box 01 발간보고서 -->
                 <div class="metapo_box">
-                    <a href="#!">
+                    <a href="./sub/ready.html?menu=%EC%9E%90%EB%A3%8C%EC%9A%94%EC%B2%AD">
                         <p class="metapo_txt">
                             <span class="metapo_name">자료요청</span>
                             <span class="metapo_more">+ 더보기</span>
@@ -267,7 +280,7 @@
                     </a>
                 </div>                <!-- metapo_box 02 자료요청 -->
                 <div class="metapo_box">
-                    <a href="#!">
+                    <a href="./sub/guide.html">
                         <p class="metapo_txt">
                             <span class="metapo_name">조사의뢰</span>
                             <span class="metapo_more">+ 더보기</span>
@@ -280,7 +293,7 @@
                 <div class="metapo_box">
                     <a href="https://www.e-minwon.go.kr/srvy/SrvyIndex.do" target="_blank" rel="noopener noreferrer">
                         <p class="metapo_txt">
-                            <span class="metapo_name">조사경비계산<span class="blind">(새 창)</span></span>
+                            <span class="metapo_name">조사경비<wbr>계산<span class="blind">(새 창)</span></span>
                             <span class="metapo_more">+ 더보기</span>
                         </p>
                         <div class="metapo_img">
@@ -292,39 +305,61 @@
         </section>        <!-- banner_metapo -->
 
         
-        <section class="open">
+        <section class="open gallery" id="ruins" aria-labelledby="gallery_title">
             <div class="open_header">
-                <h2 class="sub_title">현장공개</h2>
-                <span class="more">+ 더보기</span>
+                <h2 class="sub_title" id="gallery_title">유적 갤러리</h2>
+                <a class="more" href="./sub/ready.html?menu=%EC%9C%A0%EC%A0%81%20%EA%B0%A4%EB%9F%AC%EB%A6%AC">+ 더보기<span class="blind"> 유적 갤러리</span></a>
             </div>
-            
-        
-            <article class="open_box">
-                <ul class="open_img">
-                    <li class="open_img_btn on" data-index="0"><img src="./img/open_01.jpg" alt="현장공개 사진 1"></li>
-                    <li class="open_img_btn" data-index="1"><img src="./img/open_02.jpg" alt="현장공개 사진 2"></li>
-                    <li class="open_img_btn" data-index="2"><img src="./img/open_03.jpg" alt="현장공개 사진 3"></li>
-                    <li class="open_img_btn" data-index="3"><img src="./img/open_04.jpg" alt="현장공개 사진 4"></li>
-                </ul>
-                
-                <ul class="open_img_sheet">
-                    <li class="sheet on"><img src="./img/open_01.jpg" alt="현장공개 사진 1 크게보기"></li>
-                    <li class="sheet"><img src="./img/open_02.jpg" alt="현장공개 사진 2 크게보기"></li>
-                    <li class="sheet"><img src="./img/open_03.jpg" alt="현장공개 사진 3 크게보기"></li>
-                    <li class="sheet"><img src="./img/open_04.jpg" alt="현장공개 사진 4 크게보기"></li>
-                </ul>
-            </article>
-        </section>        <!-- open -->
 
+            <div class="open_box">
+                <ul class="open_img" aria-label="유적 사진 선택">
+                    <li class="open_img_btn on"><button type="button" aria-pressed="true" aria-controls="gallery_view" data-index="0"><img src="./img/ruins01.jpg" alt=""><span class="thumb_name" aria-hidden="true">거창 무릉리 고분군</span><span class="blind">거창 창포원에서 바라본 거창 무릉리 고분군 원경 크게 보기</span></button></li>
+                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="gallery_view" data-index="1"><img src="./img/ruins02.jpg" alt=""><span class="thumb_name" aria-hidden="true">무릉리고분군 M49호분</span><span class="blind">거창 무릉리고분군 Ⅱ지구 M49호분 조사 후 전경 크게 보기</span></button></li>
+                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="gallery_view" data-index="2"><img src="./img/ruins03.jpg" alt=""><span class="thumb_name" aria-hidden="true">M49호분 15호 석곽묘 유물</span><span class="blind">거창 무릉리고분군 Ⅱ지구 M49호분 15호 석곽묘 출토 유물 크게 보기</span></button></li>
+                    <li class="open_img_btn"><button type="button" aria-pressed="false" aria-controls="gallery_view" data-index="3"><img src="./img/ruins04.jpg" alt=""><span class="thumb_name" aria-hidden="true">평해읍성 외벽부</span><span class="blind">평해읍성 외벽부 세부사진(울진군 평해리 899-4번지) 크게 보기</span></button></li>
+                </ul>
+
+                <ul class="open_img_sheet" id="gallery_view">
+                    <li class="sheet on">
+                        <figure>
+                            <img src="./img/ruins01.jpg" alt="거창 창포원에서 바라본 거창 무릉리 고분군 원경">
+                            <figcaption>거창 창포원에서 바라본 거창 무릉리 고분군 원경</figcaption>
+                        </figure>
+                    </li>
+                    <li class="sheet">
+                        <figure>
+                            <img src="./img/ruins02.jpg" alt="거창 무릉리고분군 Ⅱ지구 M49호분 조사 후 전경">
+                            <figcaption>거창 무릉리고분군 Ⅱ지구 M49호분 조사 후 전경</figcaption>
+                        </figure>
+                    </li>
+                    <li class="sheet">
+                        <figure>
+                            <img src="./img/ruins03.jpg" alt="거창 무릉리고분군 Ⅱ지구 M49호분 15호 석곽묘 출토 유물">
+                            <figcaption>거창 무릉리고분군 Ⅱ지구 M49호분 15호 석곽묘 출토 유물</figcaption>
+                        </figure>
+                    </li>
+                    <li class="sheet">
+                        <figure>
+                            <img src="./img/ruins04.jpg" alt="평해읍성 외벽부 세부사진(울진군 평해리 899-4번지)">
+                            <figcaption>평해읍성 외벽부 세부사진(울진군 평해리 899-4번지)</figcaption>
+                        </figure>
+                    </li>
+                </ul>
+            </div>
+        </section>        <!-- ruins gallery -->
+
+        <span id="notice" class="anchor_target"></span>
         <section class="notice_news_mobile">
             
-            <div class="notice_news_tab" role="tablist">
+            <div class="notice_news_tab" role="tablist" aria-label="공지사항·언론보도">
                 <button
                     type="button"
                     class="tab on"
                     role="tab"
+                    id="notice_tab"
                     aria-selected="true"
-                    aria-controls="notice_panel">
+                    aria-controls="notice_panel"
+                    tabindex="0">
                     공지사항
                 </button>
 
@@ -332,52 +367,54 @@
                     type="button"
                     class="tab"
                     role="tab"
+                    id="news_tab"
                     aria-selected="false"
-                    aria-controls="news_panel">
+                    aria-controls="news_panel"
+                    tabindex="-1">
                     언론보도
                 </button>
             </div>
 
             <div class="notice_news_sheet">
-                <div class="notice_sheet tab_sheet on_sheet">
+                <div class="notice_sheet tab_sheet on_sheet" id="notice_panel" role="tabpanel" aria-labelledby="notice_tab">
                     <ul>
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">창원국가산업단지 및 창원 성산패총 발굴 50주년 기념 학술대회 안내</p>
                                 <span class="notice_news_date">2024.09.03</span>
                             </a>
                         </li>                        <!-- notice list 01 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">가야고분군 세계유산 등재 1주년 국제학술대회-가야고분군의 세계유산적 가치(세계유산의 보존과 활용)</p>
                                 <span class="notice_news_date">2024.08.26</span>
                             </a>
                         </li>                        <!-- notice list 02 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">(재)한화문물연구원 채용공고</p>
                                 <span class="notice_news_date">2024.06.03</span>
                             </a>
                         </li>                        <!-- notice list 03 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">경산 임당동 267-1번지 근린생활시설 신축부지 내 국비지원 발굴조사 현장설명회 개최 안내</p>
                                 <span class="notice_news_date">2024.03.11</span>
                             </a>
                         </li>                        <!-- notice list 04 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">남원 향교동(69-2번지) 구암지구 도시개발사업부지 내 발굴조사 현장설명회 개최 안내</p>
                                 <span class="notice_news_date">2024.02.01</span>
                             </a>
                         </li>                        <!-- notice list 05 -->
-                        <li class="notice_news_more"><a href="#!">+ 더보기</a></li>
+                        <li class="notice_news_more"><a href="./sub/ready.html?menu=%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD">+ 더보기<span class="blind"> 공지사항</span></a></li>
                     </ul>
                 </div>                <!-- notice list -->
-                <div class="news_sheet tab_sheet">
+                <div class="news_sheet tab_sheet" id="news_panel" role="tabpanel" aria-labelledby="news_tab" hidden>
                     <ul>
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [KBS]가야사 보고 ‘거창 무릉리 고분군’ 경상남도 문화재지정
                                 </p>
@@ -385,7 +422,7 @@
                             </a>
                         </li>                        <!-- news list 01 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [강원일보]370여년전 강원도 최초 사액서원 문암서원 터 확인
                                 </p>
@@ -393,7 +430,7 @@
                             </a>
                         </li>                        <!-- news list 02 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [뉴스경남]김해 ‘유하동유적 국가사적 지정’학술대회 열려
                                 </p>
@@ -401,7 +438,7 @@
                             </a>
                         </li>                        <!-- news list 03 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [경남도민신문]김해 유하동 가야 유적 사적 지정 학술대회 10일 개최
                                 </p>                                
@@ -409,14 +446,14 @@
                             </a>
                         </li>                        <!-- news list 04 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [경남일보]김해 유하동유적 국가사적 지정 위한 학술대회 개최
                                 </p>
                                 <span class="notice_news_date">2021.01.19</span>
                             </a>
                         </li>                        <!-- news list 05 -->
-                        <li class="notice_news_more"><a href="#!">+ 더보기</a></li>
+                        <li class="notice_news_more"><a href="./sub/ready.html?menu=%EC%96%B8%EB%A1%A0%EB%B3%B4%EB%8F%84">+ 더보기<span class="blind"> 언론보도</span></a></li>
                     </ul>                    
                 </div>                <!-- news_list_mobile -->
             </div>        <!-- notice_news_mobile -->
@@ -427,35 +464,35 @@
         <section class="notice_news_pc">
             <div class="notice_news_box">
                 <span class="sub_title">공지사항</span>
-                <span class="more">+ 더보기</span>
+                <a class="more" href="./sub/ready.html?menu=%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD">+ 더보기<span class="blind"> 공지사항</span></a>
                 <div class="notice_news_list">
                     <ul>
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">창원국가산업단지 및 창원 성산패총 발굴 50주년 기념 학술대회 안내</p>
                                 <span class="notice_news_date">2024.09.03</span>
                             </a>
                         </li>                        <!-- notice list 01 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">가야고분군 세계유산 등재 1주년 국제학술대회-가야고분군의 세계유산적 가치(세계유산의 보존과 활용)</p>
                                 <span class="notice_news_date">2024.08.26</span>
                             </a>
                         </li>                        <!-- notice list 02 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">(재)한화문물연구원 채용공고</p>
                                 <span class="notice_news_date">2024.06.03</span>
                             </a>
                         </li>                        <!-- notice list 03 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">경산 임당동 267-1번지 근린생활시설 신축부지 내 국비지원 발굴조사 현장설명회 개최 안내</p>
                                 <span class="notice_news_date">2024.03.11</span>
                             </a>
                         </li>                        <!-- notice list 04 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     남원 향교동(69-2번지) 구암지구 도시개발사업부지 내 발굴조사 현장설명회 개최 안내
                                 </p>
@@ -468,11 +505,11 @@
 
             <div class="notice_news_box">
                 <span class="sub_title">언론보도</span>
-                <span  class="more">+ 더보기</span>
+                <a class="more" href="./sub/ready.html?menu=%EC%96%B8%EB%A1%A0%EB%B3%B4%EB%8F%84">+ 더보기<span class="blind"> 언론보도</span></a>
                 <div class="notice_news_list">
                     <ul>
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [KBS]가야사 보고 ‘거창 무릉리 고분군’ 경상남도 문화재지정
                                 </p>
@@ -480,7 +517,7 @@
                             </a>
                         </li>                        <!-- news list 01 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [강원일보]370여년전 강원도 최초 사액서원 문암서원 터 확인
                                 </p>
@@ -488,7 +525,7 @@
                             </a>
                         </li>                        <!-- news list 02 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [뉴스경남]김해 ‘유하동유적 국가사적 지정’학술대회 열려
                                 </p>
@@ -496,7 +533,7 @@
                             </a>
                         </li>                        <!-- news list 03 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [경남도민신문]김해 유하동 가야 유적 사적 지정 학술대회 10일 개최
                                 </p>                                
@@ -504,7 +541,7 @@
                             </a>
                         </li>                        <!-- news list 04 -->
                         <li>
-                            <a href="#!">
+                            <a href="./sub/ready.html?menu=%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%83%81%EC%84%B8">
                                 <p class="notice_news_txt">
                                     [경남일보]김해 유하동유적 국가사적 지정 위한 학술대회 개최
                                 </p>
@@ -517,38 +554,7 @@
         </section>
     
         
-        <section class="ruins">
-            <div class="open_header">
-                <h2 class="sub_title">유적 갤러리</h2>
-                <span class="more">+ 더보기</span>
-            </div>
-            <div class="ruins_box">
-                <div class="ruins_img">
-                    <img src="./img/ruins01.jpg" alt="ruins_gallery01">
-                </div>
-                <p class="ruins_txt">거창 창포원에서 바라본 거창 무릉리 고분군 원경</p>
-            </div>
-            <div class="ruins_box">
-                <div class="ruins_img">
-                    <img src="./img/ruins02.jpg" alt="ruins_gallery02">
-                </div>
-                <p class="ruins_txt">거창 무릉리고분군 Ⅱ지구 M49호분 조사 후 전경</p>
-            </div>
-            <div class="ruins_box">
-                <div class="ruins_img">
-                    <img src="./img/ruins03.jpg" alt="ruins_gallery03">
-                </div>
-                <p class="ruins_txt">거창 무릉리고분군 Ⅱ지구 M49호분 15호 석곽묘 출토 유물</p>
-            </div>
-            <div class="ruins_box">
-                <div class="ruins_img">
-                    <img src="./img/ruins04.jpg" alt="ruins_gallery04">
-                </div>
-                <p class="ruins_txt">평해읍성 외벽부 세부사진(울진군 평해리 899-4번지)</p>
-            </div>
-        </section>        <!-- ruins gallery -->
-
-
+        <span id="site" class="anchor_target"></span>
         <div class="link_site_mobile">
             <div class="link_site">
                 <div>
@@ -582,7 +588,7 @@
                     </a>
                 </div>
             </div>
-            <div class="site_more"><a href="#!">관련사이트 <br> 더보기</a></div>
+            <div class="site_more"><a href="./sub/ready.html?menu=%EA%B4%80%EB%A0%A8%EC%82%AC%EC%9D%B4%ED%8A%B8">관련사이트 <br> 더보기</a></div>
         </div>        <!-- link site -->
 
         <div class="link_site_pc">
@@ -609,14 +615,14 @@
             <a href="https://www.nrich.go.kr/" target="_blank">
                 국립문화유산연구원
             </a>
-            <span class="site_more"><a href="#!">관련사이트 더보기</a></span>
+            <span class="site_more"><a href="./sub/ready.html?menu=%EA%B4%80%EB%A0%A8%EC%82%AC%EC%9D%B4%ED%8A%B8">관련사이트 더보기</a></span>
         </div>        <!-- link site -->
 
         <div class="navi">
             <span><a href="./sub/index.html">회사소개</a></span>
-            <span><a href="#!">오시는 길</a></span>
-            <span><a href="#!">이용약관</a></span>
-            <span><a href="#!">개인정보처리방침</a></span>
+            <span><a href="./sub/ready.html?menu=%EC%98%A4%EC%8B%9C%EB%8A%94%20%EA%B8%B8">오시는 길</a></span>
+            <span><a href="./sub/ready.html?menu=%EC%9D%B4%EC%9A%A9%EC%95%BD%EA%B4%80">이용약관</a></span>
+            <span><a href="./sub/ready.html?menu=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EB%B0%A9%EC%B9%A8">개인정보처리방침</a></span>
         </div>        <!-- navi -->
     </div>    <!-- wrap -->
 

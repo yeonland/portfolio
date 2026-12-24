@@ -1,0 +1,150 @@
+/* 조사의뢰 > 조사 안내 (sub.css 다음에 불러옴) — 모바일 기본, 601px~ 태블릿, 1025px~ PC */
+.guide_intro {
+    margin-bottom: 24px;
+    font-size: 15px; line-height: 1.7; color: #555; word-break: keep-all;
+}
+.guide_note {
+    margin-top: 12px;
+    font-size: 13px; line-height: 1.6; color: #767676; word-break: keep-all;
+}
+
+/* 하위 메뉴·흐름에서 누른 섹션이 고정 헤더에 가리지 않게 */
+.guide_section {scroll-margin-top: 92px;}
+
+/* 조사 흐름 */
+.guide_flow {
+    padding: 18px 16px; margin-bottom: 32px;
+    background-color: #f4f6fa; border-top: 2px solid #475775;
+}
+.guide_flow_title {margin-bottom: 14px; font-size: 17px; font-weight: 700; color: #222;}
+.guide_flow ol {display: flex; flex-direction: column; gap: 8px;}
+.guide_flow li {
+    position: relative;
+    padding: 10px 12px;
+    font-size: 15px; line-height: 1.5; color: #333; word-break: keep-all;
+    background-color: #fff; border: 1px solid #ccd3e0;
+}
+/* 단계 사이 화살표 */
+.guide_flow li + li::before {
+    content: "↓"; position: absolute; top: -17px; left: 22px;
+    font-size: 12px; color: #6987D6;
+}
+.guide_flow li a {color: #475775; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;}
+.guide_flow .num {
+    display: inline-block; width: 22px; height: 22px; margin-right: 8px;
+    font-size: 13px; line-height: 22px; text-align: center; font-weight: 700;
+    color: #fff; background-color: #475775; border-radius: 50%;
+}
+.guide_flow .or {font-size: 13px; color: #767676;}
+.guide_flow small {display: block; padding-left: 30px; font-size: 13px; color: #767676;}
+
+/* 조사 종류 */
+.guide_section {margin-bottom: 36px;}
+.guide_head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; margin-bottom: 14px;
+    background-color: #4f6fc4;
+}
+.guide_head img {width: 40px; height: 40px; flex: none;}
+.guide_head h2,
+.guide_request h2 {font-size: 19px; font-weight: 700; color: #fff;}
+.guide_what {
+    margin-bottom: 14px;
+    font-size: 16px; line-height: 1.7; color: #222; word-break: keep-all;
+}
+.guide_info > div {padding: 12px 0; border-top: 1px solid #ddd;}
+.guide_info > div:last-child {border-bottom: 1px solid #ddd;}
+.guide_info dt {margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #475775;}
+.guide_info dd {font-size: 15px; line-height: 1.7; color: #444; word-break: keep-all;}
+.guide_steps {counter-reset: step;}
+.guide_steps li {counter-increment: step; position: relative; padding-left: 26px;}
+.guide_steps li + li {margin-top: 4px;}
+.guide_steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 3px;
+    width: 18px; height: 18px;
+    font-size: 12px; line-height: 18px; text-align: center; font-weight: 700;
+    color: #475775; border: 1px solid #475775; border-radius: 50%;
+}
+
+/* 조사 의뢰 방법 */
+.guide_request {margin-bottom: 60px;}
+.guide_request h2 {padding: 12px 16px; margin-bottom: 14px; background-color: #475775;}
+.request_list {display: grid; gap: 10px;}
+.request_list li {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 14px 16px; border: 1px solid #ccd3e0;
+}
+.request_list strong {font-size: 15px; color: #222;}
+.request_list a {
+    align-self: flex-start;
+    font-size: 16px; font-weight: 600; color: #475775;
+    text-decoration: underline; text-underline-offset: 3px;
+}
+.request_list span:not(.blind) {font-size: 14px; line-height: 1.6; color: #666; word-break: keep-all;}
+
+.guide_flow a:focus-visible,
+.request_list a:focus-visible {outline: 2px solid #6987D6; outline-offset: 2px;}
+
+/* 태블릿 이상: 흐름은 가로, 의뢰 방법은 3칸 */
+@media all and (min-width: 601px) {
+    .guide_flow ol {flex-direction: row; gap: 18px;}
+    .guide_flow li {flex: 1; padding: 12px 10px; text-align: center;}
+    .guide_flow li + li::before {content: "→"; top: 50%; left: -15px; transform: translateY(-50%);}
+    .guide_flow .num {display: block; margin: 0 auto 6px;}
+    .guide_flow small {padding-left: 0;}
+    .request_list {grid-template-columns: repeat(3, minmax(0, 1fr));}
+    .guide_section {scroll-margin-top: 96px;}
+}
+
+@media all and (min-width: 1025px) {
+    .guide_intro {font-size: 16px;}
+    .guide_section {scroll-margin-top: 100px;}
+    /* 설명·표·상자를 제목 막대·조사 흐름과 같은 폭으로 맞춤 */
+    .guide_info > div {display: grid; grid-template-columns: 140px 1fr; gap: 16px;}
+    .guide_info dt {margin: 0;}
+}
+
+/* 참관조사(입회조사)처럼 다른 이름을 작게 덧붙임 */
+.guide_head h2 .alias {
+    margin-left: 4px;
+    font-size: 0.8em;
+    font-family: inherit;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8); /* 파란 제목 배경 위에서 흰 제목보다 한 단계 옅게 */
+}
+
+/* 발굴조사 보고서에 담기는 내용 (시행규칙 별표 2) */
+.report_items {margin-top: 24px; padding: 16px; background: #f5f7fb; border-radius: 8px;}
+.report_items h3 {margin-bottom: 6px; font-size: 17px; color: #475775;}
+.report_items_desc {margin-bottom: 12px; font-size: 14px; line-height: 1.6; color: #444; word-break: keep-all;}
+.report_items_desc a {color: #4f6fc4; text-decoration: underline;}
+.report_items_list {display: grid; gap: 10px; counter-reset: ri;}
+.report_items_list > li {padding: 12px 14px; background: #fff; border: 1px solid #e1e5ee; border-radius: 6px;}
+.report_items_list h4 {margin-bottom: 6px; font-size: 15px; color: #222;}
+.report_items_list h4::before {counter-increment: ri; content: counter(ri) ". "; color: #6987D6;}
+.report_items_list dl > div {display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; padding: 4px 0; font-size: 14px; line-height: 1.55;}
+.report_items_list dt {font-weight: 700; color: #475775;}
+.report_items_list dd {color: #444; word-break: keep-all;}
+.report_items .guide_note {margin-top: 12px;}
+
+@media all and (min-width: 601px) {
+    .report_items {padding: 20px;}
+    .report_items_list {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+
+/* 조사 비용 구성 · 조사 인력 */
+.cost_info {margin: 20px 0 16px; padding: 16px; background: #f5f7fb; border-radius: 8px;}
+.cost_info h3 {margin-bottom: 10px; font-size: 17px; color: #475775;}
+.cost_info h4 {margin: 18px 0 8px; font-size: 15px; color: #222;}
+.cost_formula {padding: 10px 12px; margin-bottom: 10px; background: #fff; border-left: 4px solid #6987D6; font-size: 15px; line-height: 1.6; word-break: keep-all;}
+.cost_formula strong {color: #4f6fc4;}
+.cost_terms > div, .staff_list li {display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid #e1e5ee; font-size: 14px; line-height: 1.6;}
+.cost_terms dt, .staff_list strong {font-weight: 700; color: #475775; word-break: keep-all;}
+.cost_terms dd, .staff_list span {color: #444; word-break: keep-all;}
+.staff_list strong {font-size: 14px;}
+.cost_info .guide_note {margin-top: 12px;}
+
+@media all and (min-width: 601px) {
+    .cost_info {padding: 20px;}
+    .cost_terms > div, .staff_list li {grid-template-columns: 8em 1fr;}
+}

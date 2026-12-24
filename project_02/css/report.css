@@ -1,0 +1,123 @@
+/* 자료실 > 발간보고서 (sub.css 다음에 불러옴) — 모바일 기본, 601px~ 표, 1025px~ PC */
+.report_intro {
+    margin-bottom: 20px;
+    font-size: 15px; line-height: 1.7; color: #555; word-break: keep-all;
+}
+
+/* 검색 영역 */
+.report_search {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    padding: 16px; margin-bottom: 20px;
+    background-color: #f4f6fa; border-top: 2px solid #475775;
+}
+.report_search .field {display: flex; flex-direction: column; gap: 6px; min-width: 0;}
+.report_search .field_keyword {grid-column: 1 / -1;}
+.report_search label {font-size: 14px; font-weight: 600; color: #333;}
+.report_search select,
+.report_search input {
+    width: 100%; height: 44px; padding: 0 10px;
+    font: inherit; font-size: 16px; color: #222;
+    background-color: #fff; border: 1px solid #999; border-radius: 0;
+}
+.report_search select:focus-visible,
+.report_search input:focus-visible,
+.report_search button:focus-visible,
+.btn_download:focus-visible,
+.report_paging button:focus-visible {outline: 2px solid #6987D6; outline-offset: 2px;}
+.report_search .buttons {grid-column: 1 / -1; display: flex; gap: 8px;}
+.report_search button {
+    flex: 1; height: 44px;
+    font: inherit; font-size: 16px; cursor: pointer;
+}
+.btn_search {color: #fff; background-color: #475775; border: 1px solid #475775;}
+.btn_reset {color: #475775; background-color: #fff; border: 1px solid #475775;}
+
+/* 건수 · 다운로드 */
+.report_toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+}
+.report_count {font-size: 15px; color: #555;}
+.report_count strong {color: #475775;}
+.report_count:focus {outline: none;}
+.btn_download {
+    min-height: 40px; padding: 0 14px;
+    font: inherit; font-size: 14px; color: #475775; cursor: pointer;
+    background-color: #fff; border: 1px solid #475775;
+}
+.btn_download:disabled {color: #999; border-color: #ccc; cursor: default;}
+
+/* 목록: 모바일은 카드 */
+.report_table {width: 100%; border-collapse: collapse; border-top: 2px solid #475775;}
+.report_table thead {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
+.report_table tbody tr {
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 10px;
+    padding: 14px 4px; border-bottom: 1px solid #ddd;
+}
+.report_table td {display: block; font-size: 14px; line-height: 1.5; color: #666;}
+.report_table .col_no {display: none;}
+.report_table .col_title {grid-column: 1 / -1;}
+.report_table .title {display: block; font-size: 16px; color: #222; word-break: keep-all;}
+.report_table .site {display: block; margin-top: 2px; word-break: keep-all;}
+.report_table .col_region::after {content: " ·";}
+.report_table .col_permit {grid-column: 1 / -1; grid-row: 3;}
+.report_table .col_permit::before {content: "허가번호 ";}
+.report_table .col_date {grid-column: 2; grid-row: 2;}
+.report_table tr.empty {display: block;}
+.report_table tr.empty td {padding: 24px 0; text-align: center;}
+
+/* 페이지 번호 */
+.report_paging ul {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    margin: 24px 0 60px;
+}
+.report_paging button {
+    min-width: 40px; height: 44px; padding: 0 6px;
+    font: inherit; font-size: 15px; color: #475775; cursor: pointer;
+    background-color: #fff; border: 1px solid #ccd3e0;
+}
+.report_paging button[aria-current="page"] {color: #fff; background-color: #475775; border-color: #475775; font-weight: 700;}
+.report_paging button:disabled {color: #aaa; cursor: default;}
+
+.report_paging ul {margin-bottom: 16px;}
+.report_source {
+    margin-bottom: 60px;
+    font-size: 13px; line-height: 1.6; color: #767676; text-align: center; word-break: keep-all;
+}
+.report_source a {color: #475775; text-decoration: underline;}
+
+/* 태블릿 이상: 표 */
+@media all and (min-width: 601px) {
+    .report_paging ul {gap: 6px;}
+    .report_paging button {min-width: 44px; padding: 0 8px;}
+    .report_search {grid-template-columns: 1fr 1fr 2fr; align-items: end;}
+    .report_search .field_keyword {grid-column: auto;}
+
+    .report_table thead {position: static; width: auto; height: auto; overflow: visible; clip: auto;}
+    .report_table thead th {
+        padding: 12px 8px;
+        font-size: 14px; font-weight: 600; color: #333;
+        background-color: #f4f6fa; border-bottom: 1px solid #475775;
+    }
+    .report_table .th_sub {font-weight: 400; color: #767676;}
+    .report_table tbody tr {display: table-row; padding: 0;}
+    .report_table td {
+        display: table-cell; padding: 14px 8px;
+        vertical-align: middle; text-align: center; border-bottom: 1px solid #ddd;
+    }
+    .report_table .col_no {display: table-cell; width: 56px; color: #999;}
+    .report_table .col_title {text-align: left;}
+    .report_table .col_region {width: 110px;}
+    .report_table .col_region::after {content: none;}
+    .report_table .col_permit {display: none;}
+    .report_table .col_permit::before {content: none;}
+    .report_table .col_date {width: 100px; white-space: nowrap;}
+    .report_table tr.empty {display: table-row;}
+    .report_table tbody tr:hover {background-color: #f9fafc;}
+}
+
+/* PC: 허가번호까지 표시 */
+@media all and (min-width: 1025px) {
+    .report_intro {font-size: 16px;}
+    .report_table .col_permit {display: table-cell; width: 100px; white-space: nowrap;}
+}

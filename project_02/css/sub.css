@@ -22,13 +22,17 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
 /* 모바일 하위 메뉴: 항목마다 링크, 줄바꿈 없이 넘치면 가로 스크롤 */
 .nav_mobile {margin: 0 -20px; border-bottom: 1px solid #ddd;}
+/* justify-content: center는 넘칠 때 앞 항목이 왼쪽 밖으로 잘려 스크롤로도 닿지 않음
+   → 왼쪽부터 놓고, 첫·마지막 항목의 auto 여백으로 넘치지 않을 때만 가운데 정렬 */
 .nav_mobile ul {
-    display: flex; justify-content: center; gap: 4px;
+    display: flex; justify-content: flex-start; gap: 4px;
     padding: 0 12px;
     overflow-x: auto; scrollbar-width: none;
 }
 .nav_mobile ul::-webkit-scrollbar {display: none;}
 .nav_mobile li {flex: none;}
+.nav_mobile li:first-child {margin-left: auto;}
+.nav_mobile li:last-child {margin-right: auto;}
 .nav_mobile a {
     display: block; padding: 10px 8px;
     font-size: 15px; line-height: 1.5; color: #666;
@@ -199,7 +203,11 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
     }
     .btn_top a {color: white;}
 
-    .menu_pc {display: block; flex: none; width: 170px; align-self: flex-start;}
+    /* 퀵메뉴처럼 스크롤을 따라옴: 고정 헤더(80px) 아래 20px 지점에 멈춤 */
+    .menu_pc {
+        display: block; flex: none; width: 170px; align-self: flex-start;
+        position: sticky; top: 100px;
+    }
     .content_wrap {flex: 1;}
     .menu_pc .top_menu {
         height: 60px; line-height: 60px;
@@ -225,7 +233,7 @@ html {font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px;}
 
     /* 배너는 콘텐츠 폭을 쓰고, 읽는 글은 720px까지만 */
     .txt {font-size: 17px; line-height: 1.8;}
-    .txt .title, .txt .intro, .motto, .closing, .txt .leader {max-width: 720px;}
+    /* 본문·원훈·맺음말·서명을 사진·연구방향과 같은 폭으로 맞춤 */
     .motto {display: flex; align-items: baseline; gap: 24px;}
     .motto .section_title {margin: 0;}
     .motto ol {display: flex; flex-wrap: wrap; gap: 4px 28px;}

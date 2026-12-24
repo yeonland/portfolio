@@ -3,7 +3,8 @@ $(function () {
     const speed = 600;
 
     // GNB / 로고 클릭 시 이동
-    $('header .gnb a, .logo a').on('click', function (e) {
+    // 히어로의 '프로젝트 보기' 버튼도 같은 방식으로 부드럽게 이동
+    $('header .gnb a, .logo a, .hero-cta').on('click', function (e) {
         e.preventDefault();
 
         const target = $(this).attr('href');
@@ -18,18 +19,33 @@ $(function () {
         }
     });
 
+    let lastScrollTop = $(window).scrollTop();
+
     function headerShowHide() {
         const scrollTop = $(window).scrollTop();
         const page02Top = $('#page02').offset().top;
+        const $header = $('header');
 
         if (scrollTop >= page02Top - 100) {
-            $('header').removeClass('header-hidden').addClass('header-visible');
+            $header.removeClass('header-hidden').addClass('header-visible');
         } else {
-            $('header').removeClass('header-visible').addClass('header-hidden');
+            $header.removeClass('header-visible').addClass('header-hidden');
         }
+
+        // 모바일 아래쪽 바: 내리는 중엔 숨기고(본문을 가리지 않게) 올리면 다시 보임
+        // 메뉴에 키보드 포커스가 있을 때는 숨기지 않음
+        const isMobile = window.matchMedia('(max-width: 600px)').matches;
+        const diff = scrollTop - lastScrollTop;
+        if (!isMobile || diff < -4 || $header.is(':focus-within')) {
+            $header.removeClass('is-tucked');
+        } else if (diff > 4) {
+            $header.addClass('is-tucked');
+        }
+        lastScrollTop = scrollTop;
     }
 
     $(window).on('scroll resize', headerShowHide);
+    $('header').on('focusin', function () { $(this).removeClass('is-tucked'); });
 
     // 첫 화면(인트로)만 원페이지 스크롤: 인트로에서 휠을 내리면 소개로, 소개 맨 위에서 올리면 인트로로 한 번에 이동
     let introMoving = false;
@@ -73,8 +89,8 @@ $(function () {
         }
 
         // 각 섹션별 색상 변경
-        // [섹션, 메뉴 순서] — 프로젝트 섹션 두 개는 같은 '프로젝트' 메뉴를 켬
-        [['#page02', 0], ['#page03', 1], ['#page04', 2], ['#page04-2', 2], ['#design', 3], ['#page05', 4]].forEach(([id, index]) => {
+        // [섹션, 메뉴 순서]
+        [['#page02', 0], ['#page03', 1], ['#page04', 2], ['#design', 3], ['#page05', 4]].forEach(([id, index]) => {
             const $section = $(id);
             if ($section.length === 0) return;
             const top = $section.offset().top - 100;
@@ -149,22 +165,7 @@ $(function () {
     }
     if (!reduceMotion) setTimeout(shootStar, 1500);
 
-    // 내리면 나타나는 효과: 화면에 들어온 요소에 .is-in을 한 번만 붙임
-    $('.about-left, .about-right, .skills-title, .skill-category, .design-subtitle, .design-grid, .contact-inner').addClass('reveal');
-    const $reveals = $('.reveal');
-
-    if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-in');
-                revealObserver.unobserve(entry.target);
-            });
-        }, { threshold: 0.15 });
-        $reveals.each(function () { revealObserver.observe(this); });
-    } else {
-        $reveals.addClass('is-in');
-    }
+    // 내리면 나타나는 효과는 js/reveal.js (jQuery 없이 동작)
 
     // 3. 디자인 작업물 크게 보기
     // 소하 상품 목업 (project_01/img 파일명 = 상품명)
